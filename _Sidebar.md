@@ -2,12 +2,8 @@
 
 ## Vision del Proyecto
 ### [Visual Story Map (Epicas y Features)](visual_story_map)
-
-## Acta de Constitución
-### [Acta](acta_constitucion)
-
+## [Acta de Constitución](acta_constitucion)
 ## [Tablero del Proyecto](https://alpacateam.atlassian.net/jira/software/projects/PROYEC/boards/1)
-
 ## Entregas
 ### Entrega 1
 #### Video
