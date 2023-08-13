@@ -6,6 +6,8 @@
 ## Acta de Constitución
 ### [Acta](acta_constitucion)
 
+## [Tablero del Proyecto](https://alpacateam.atlassian.net/jira/software/projects/PROYEC/boards/1)
+
 <!-- ## Requerimientos -->
 <!-- ### [Backlog del Producto](backlog) -->
 <!---->
