@@ -8,6 +8,9 @@
 
 ## [Tablero del Proyecto](https://alpacateam.atlassian.net/jira/software/projects/PROYEC/boards/1)
 
+## Entregas
+### Entrega 1
+#### Video
 <!-- ## Requerimientos -->
 <!-- ### [Backlog del Producto](backlog) -->
 <!---->
