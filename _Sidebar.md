@@ -5,8 +5,7 @@
 ## [Acta de Constitución](acta_constitucion)
 ## [Tablero del Proyecto](https://alpacateam.atlassian.net/jira/software/projects/PROYEC/boards/1)
 ## Entregas
-### Entrega 1
-#### Video
+### [Entrega 1](entrega_1)
 <!-- ## Requerimientos -->
 <!-- ### [Backlog del Producto](backlog) -->
 <!---->
