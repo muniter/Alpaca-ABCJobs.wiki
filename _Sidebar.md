@@ -6,24 +6,24 @@
 ## Acta de Constitución
 ### [Acta](acta_constitucion)
 
-## Requerimientos
-### [Backlog del Producto](backlog)
-
-## Arquitectura del Sistema
-### [Documento de Arquitectura](documento_arquitectura)
-
-## Documentación para Usuarios
-
-## Seguimiento y Control
-### Planeación
-#### [Canvas del Equipo](canvas)
-#### [Estimación de backlog - Planning Poker](Planning-poker)
-#### [Cálculo de velocidad](Cálculo-de-velocidad)
-#### [Flujo de trabajo](Flujo-de-trabajo)
-#### [Identificación de Riesgos](riesgos)
-### Sprint 1
-#### [Planeación del sprint](Planeación-del-Sprint)
-#### [Sesiones Daily](Daily)
-#### [Demo sprint 1](Demo-sprint-1)
-#### [Retrospectiva](Retrospectiva)
+<!-- ## Requerimientos -->
+<!-- ### [Backlog del Producto](backlog) -->
+<!---->
+<!-- ## Arquitectura del Sistema -->
+<!-- ### [Documento de Arquitectura](documento_arquitectura) -->
+<!---->
+<!-- ## Documentación para Usuarios -->
+<!---->
+<!-- ## Seguimiento y Control -->
+<!-- ### Planeación -->
+<!-- #### [Canvas del Equipo](canvas) -->
+<!-- #### [Estimación de backlog - Planning Poker](Planning-poker) -->
+<!-- #### [Cálculo de velocidad](Cálculo-de-velocidad) -->
+<!-- #### [Flujo de trabajo](Flujo-de-trabajo) -->
+<!-- #### [Identificación de Riesgos](riesgos) -->
+<!-- ### Sprint 1 -->
+<!-- #### [Planeación del sprint](Planeación-del-Sprint) -->
+<!-- #### [Sesiones Daily](Daily) -->
+<!-- #### [Demo sprint 1](Demo-sprint-1) -->
+<!-- #### [Retrospectiva](Retrospectiva) -->
 
