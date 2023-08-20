@@ -1,6 +1,6 @@
 # Estructura de Desglose de Trabajo - EDT
 
-## * Formato árbol
+## Formato árbol
 
 image
 
@@ -102,6 +102,9 @@ _Arquitectura y diseño - Proyecto final 1_
   10.5 Preparación para entrega continua  
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;10.5.1 Herramientas de aprovisionamiento preparadas  
   10.6 Preparación para despliegue continuo  
+
+_Desarrollo y entrega - Proyecto final 2_  
+
 11. **Módulo de clasificación**  
 12. **Módulo de proyectos y equipos de trabajo**  
   12.1 Sub-módulo de proyectos  
