@@ -16,3 +16,12 @@ Esta es la wiki de nuestro proyecto donde se enlazan a los demás recursos.
 [@htenezaca]: https://github.com/htenezaca
 [@jlopezgr]: https://github.com/jlopezgr
 
+## Decisiones de arquitectura: 
+Modelo distribuido 
+Nube: AWS 
+Móvil: Kotlin vs React Native vs Flutter (investigar para decidir) 
+Web: React vs Angular (investigar) 
+Back: python – Framework FastAPI 
+Test: en análisis 
+
+Velocidad del equipo (estimada a la fecha): 16 puntos de historia 
