@@ -3,7 +3,7 @@
 ### Diagramas
 
 1. [Diagrama de Contexto][contexto]
-1. [Diagrama de despliegue][despliegue]
+1. [Diagrama de Despliegue][despliegue]
 1. [Diagrama de Componentes][componentes]
 
 
