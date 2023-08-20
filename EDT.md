@@ -2,7 +2,7 @@
 
 ## Formato árbol
 
-image
+![Proyecto-integrador-1-EDT drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/2ef3bf08-74ad-4d7b-a5ad-4efff21800b1)
 
 ## Formato tabular
 
