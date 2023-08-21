@@ -37,6 +37,10 @@ Uno de los desafíos más significativos que se busca abordar es la problemátic
 - Despliegue de back-end y front-end en nube
 - Uso de herramientas con un enfoque en desarrollo ágil
 
+#### Esfuerzo estimado para construir la aplicación
+
+![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/408e7ac1-f45e-4676-bb14-895873288305)
+
 ### Diagramas
 
 1. [Diagrama de Contexto][contexto]
