@@ -22,7 +22,7 @@ Esta es la wiki de nuestro proyecto donde se enlazan a los demás recursos.
 * Móvil: Kotlin vs React Native vs Flutter (investigar para decidir) 
 * Web: React vs Angular (investigar) 
 * Back: python – Framework FastAPI 
-* Herramienta de CI/CD: Github Actions
+* Herramienta de CI/CD: Github Actions / AWS Code pipeline
 * Test: en análisis 
 
 * Velocidad del equipo (estimada a la fecha): 16 puntos de historia 
