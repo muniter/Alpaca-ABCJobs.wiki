@@ -2,7 +2,7 @@
 
 ## Formato árbol
 
-![EDT](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/af9652e9-571a-4ae0-9968-6397cf8c7504)
+![EDT](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/044ddf77-cf2e-4ba5-9416-ae6d85754669)
 
 > ver diagrama: click derecho sobre la imagen / abrir imagen en nuevo tab
 
@@ -76,6 +76,7 @@ _Arquitectura y diseño - Proyecto final 1_
   6.6 Plan de trabajo y tablero cerrados   
 7. **Refinamiento**  
   7.1 Ajustes de artefactos a partir de la retroalimentación   
+  7.2 Ajustes de artefactos a partir de respuestas del foro
 8. **Capacitación**  
   8.1 Refuerzo en tecnologías de desarrollo  
   8.2 Refuerzo en herramientas de pruebas automatizadas  
