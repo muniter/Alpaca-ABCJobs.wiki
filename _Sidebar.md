@@ -8,6 +8,5 @@
 #### [EDT](EDT)
 ### Visión de arquitectura
 #### [Visión de Arquitectura](vision_arquitectura)
-##### [Modelo del dominio](Modelo-del-dominio)
 ## Entregas
 #### [Entrega 1](entrega_1)
