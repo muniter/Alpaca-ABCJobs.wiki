@@ -5,6 +5,7 @@
 ![EDT](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/10ccb961-64bc-48b8-b423-9481bb359c86)
 
 > ver diagrama: [click aquí](https://viewer.diagrams.net/?page-id=64c3da0e-402f-94eb-ee01-a36477274f13&highlight=0000ff&edit=_blank&layers=1&nav=1#Wb!CHHSx1TPF0qLf9H9zh7-DEYzfvZoVS9Nl1LWVCzqvbzVbXAdrR7vT7amSa5r4HWM%2F01KONGRSVM6JGBHDJ6EFDZGEACHK5X6CTY)
+> ver asignaciones: [ir al tablero - columna EDT](https://github.com/users/miso-alejosaur/projects/1/views/1)
 
 ## Formato tabular
 
