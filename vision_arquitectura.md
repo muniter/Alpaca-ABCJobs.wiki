@@ -41,13 +41,12 @@ Uno de los desafíos más significativos que se busca abordar es la problemátic
 
 ![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/408e7ac1-f45e-4676-bb14-895873288305)
 
-### Diagramas
+### Diagramas (con navegación en draw.io)
 
 1. [Diagrama de Contexto][contexto]
 1. [Diagrama de Despliegue][despliegue]
 1. [Diagrama de Componentes][componentes]
 1. [Modelo del dominio][dominio]
-
 
 [contexto]: https://viewer.diagrams.net/?page-id=v0Hm-tkJUMqZetcSKkO6&highlight=0000ff&edit=_blank&layers=1&nav=1&hide-pages=1#Wb!CHHSx1TPF0qLf9H9zh7-DEYzfvZoVS9Nl1LWVCzqvbzVbXAdrR7vT7amSa5r4HWM%2F01KONGRSW2TGSSJ2ETC5CIVSNS44QFI257
 
@@ -56,3 +55,23 @@ Uno de los desafíos más significativos que se busca abordar es la problemátic
 [componentes]: https://viewer.diagrams.net/?page-id=vUU0g3GaewzG0EPD5WEq&highlight=0000ff&edit=_blank&layers=1&nav=1#Wb!CHHSx1TPF0qLf9H9zh7-DEYzfvZoVS9Nl1LWVCzqvbzVbXAdrR7vT7amSa5r4HWM%2F01KONGRSQY2B54JCY3J5G2M4FQYMXJJJU3
 
 [dominio]: https://viewer.diagrams.net/?page-id=JaLJs5lWDAIHhbNj-wAW&highlight=0000ff&edit=_blank&layers=1&nav=1&page-id=JaLJs5lWDAIHhbNj-wAW#Wb!CHHSx1TPF0qLf9H9zh7-DEYzfvZoVS9Nl1LWVCzqvbzVbXAdrR7vT7amSa5r4HWM%2F01KONGRSVM6JGBHDJ6EFDZGEACHK5X6CTY
+
+---------------
+#### Diagrama de contexto
+
+![Diagrama de contexto drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/d01d8914-d222-4e4e-af45-b81fcd1df4d7)
+
+---------------
+#### Diagrama de despliegue
+
+![Diagrama de Despliegue drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/be9694a0-cc5f-4b72-bdf6-746093e01261)
+
+---------------
+#### Diagrama de componentes
+
+![Diagrama de Componentes-Final drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/2cc7b9f8-2556-4b4e-ac02-e127f244d02f)
+
+---------------
+#### Diagrama de dominio
+
+![Proyecto-integrador-1-Dominio drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/97589f3b-6bf9-48d3-a572-11844ec2f108)
