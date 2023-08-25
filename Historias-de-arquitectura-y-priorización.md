@@ -118,6 +118,6 @@ TODO: Como ... dado que ... quiero ...
 
 # Priorización de historias de arquitectura en Jira
 
-TODO: agregar imagen de Jira con las historias de arquitectura ordenadas en orden de prioridad (prioritarias arriba)
+TODO: agregar imagen de Jira con las historias de arquitectura filtradas y ordenadas en orden de prioridad (prioritarias arriba)
 
 > Ver más grande: clic derecho / abrir imagen en nuevo tab 
