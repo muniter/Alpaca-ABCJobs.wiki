@@ -30,12 +30,12 @@ Uno de los desafíos más significativos que se busca abordar es la problemátic
 #### Restricciones de Negocio 
 
 - Una primera versión de la aplicación debe estar finalizada en 16 semanas.
-- Uso de herramientas de enfoque de desarrollo ágil
+- La arquitectura y diseño base de la solución deberá estar terminados en 8 semanas
 
 #### Restricciones de tecnología
 
 - Despliegue de back-end y front-end en nube
-- Uso de herramientas con un enfoque en desarrollo ágil
+- La app móvil no debe ser una app web responsive
 
 #### Esfuerzo estimado para construir la aplicación
 
