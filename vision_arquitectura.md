@@ -54,7 +54,7 @@ Uno de los desafíos más significativos que se busca abordar es la problemátic
 
 [componentes]: https://viewer.diagrams.net/?page-id=vUU0g3GaewzG0EPD5WEq&highlight=0000ff&edit=_blank&layers=1&nav=1#Wb!CHHSx1TPF0qLf9H9zh7-DEYzfvZoVS9Nl1LWVCzqvbzVbXAdrR7vT7amSa5r4HWM%2F01KONGRSQY2B54JCY3J5G2M4FQYMXJJJU3
 
-[dominio]: https://viewer.diagrams.net/?page-id=JaLJs5lWDAIHhbNj-wAW&highlight=0000ff&edit=_blank&layers=1&nav=1&page-id=JaLJs5lWDAIHhbNj-wAW#Wb!CHHSx1TPF0qLf9H9zh7-DEYzfvZoVS9Nl1LWVCzqvbzVbXAdrR7vT7amSa5r4HWM%2F01KONGRSVM6JGBHDJ6EFDZGEACHK5X6CTY
+[dominio]: https://viewer.diagrams.net/?page-id=JaLJs5lWDAIHhbNj-wAW&highlight=0000ff&edit=_blank&layers=1&nav=1&hide-pages=1#Wb!CHHSx1TPF0qLf9H9zh7-DEYzfvZoVS9Nl1LWVCzqvbzVbXAdrR7vT7amSa5r4HWM%2F01KONGRSR7XZIFIKP4YJAJIIU3ZDJG4ELJ
 
 ---------------
 #### Diagrama de contexto
