@@ -11,7 +11,7 @@
 #### [Visión de Arquitectura](vision_arquitectura)
 #### [Framework y Ambientes](framework_ambientes)
 ## Requisitos de calidad
-#### [Escenarios de calidad + priorización](Escenarios-de-calidad)
+#### [Escenarios de calidad + priorización](Escenarios-de-calidad-y-priorización)
 #### [Historias de usuario]
 ## Estrategia de pruebas
 #### [Estrategia de pruebas](https://uniandes-my.sharepoint.com/:b:/g/personal/r_lugoq_uniandes_edu_co/EWsBFyVLsvFLipc-mfPtYeQBvj9wn923YvEgOAwqPTQsTw?e=7aHFb0)
