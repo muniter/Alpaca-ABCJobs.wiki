@@ -7,6 +7,7 @@
 ### Alcance del proyecto
 #### [EDT](EDT)
 ### Visión de arquitectura y Desarrollo
+#### [Objetivos y restricciones](Objetivos-y-Restricciones)
 #### [Visión de Arquitectura](vision_arquitectura)
 #### [Framework y Ambientes](framework_ambientes)
 ## Herramientas
