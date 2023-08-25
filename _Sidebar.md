@@ -15,6 +15,8 @@
 #### [Historias de arquitectura + priorización](Historias-de-arquitectura-y-priorización)
 ## Estrategia de pruebas
 #### [Estrategia de pruebas](https://uniandes-my.sharepoint.com/:b:/g/personal/r_lugoq_uniandes_edu_co/EWsBFyVLsvFLipc-mfPtYeQBvj9wn923YvEgOAwqPTQsTw?e=7aHFb0)
+## Agile
+#### [DoR, DoD y Cálculo de velocidad](DoR,-DoD-y-Cálculo-de-velocidad)
 ## Herramientas
 #### [Tablero de tareas - GitHub](https://github.com/users/miso-alejosaur/projects/1/views/1)
 ## Entregas
