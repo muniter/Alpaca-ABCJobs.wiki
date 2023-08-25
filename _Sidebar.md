@@ -6,7 +6,8 @@
 #### [Visual Story Map (Epicas y Features)](visual_story_map)
 ### Alcance del proyecto
 #### [EDT](EDT)
-### Visión de arquitectura
+### Visión de arquitectura y Desarrollo
 #### [Visión de Arquitectura](vision_arquitectura)
+#### [Framework y Ambientes](framework_ambientes)
 ## Entregas
 #### [Entrega 1](entrega_1)
