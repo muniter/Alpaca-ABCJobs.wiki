@@ -2,7 +2,7 @@
 ## Arquitectura y diseño
 ### Entendimiento del problema
 #### [Acta de Constitución](acta_constitucion)
-#### [Épicas y Features](https://alpacateam.atlassian.net/jira/software/projects/PROYEC/boards/1/backlog?epics=visible)
+#### [Épicas y Features - Jira](https://alpacateam.atlassian.net/jira/software/projects/PROYEC/boards/1/backlog?epics=visible)
 #### [Visual Story Map (Epicas y Features)](visual_story_map)
 ### Alcance del proyecto
 #### [EDT](EDT)
