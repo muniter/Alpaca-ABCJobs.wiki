@@ -1,6 +1,8 @@
 # Historias de arquitectura
 
-## Desempeño - Escalabilidad
+> HA: Historia de arquitectura
+
+## Desempeño - Escalabilidad (ESC)
 
 ### HA-ESC-001
  
@@ -10,7 +12,7 @@
 
 **Como** administrador del sistema **cuando** realice el pago a fin de mes **dado que** el sistema se encuentra operando normalmente **quiero que** se acrediten los pagos **para** cumplir con mis obligaciones contractuales acordadas. **Esto debe suceder** pasando de atender los pagos de 50 empresas por minuto hasta 200 empresas contratantes pro minuto hasta por 60 minutos
 
-## Desempeño - Latencia
+## Desempeño - Latencia (LAT)
 
 ### HA-LAT-001
 
@@ -20,7 +22,7 @@
  
 **Como** sistema **cuando** termine de evaluar una respuesta **dado que** el módulo de clasificación se encuentra operando normalmente **quiero que** recalcule la siguiente pregunta de acuerdo al nivel de adaptación requerido **para** enviar al solicitante la siguiente pregunta que debe responder. **Esto debe suceder** en menos de 0.5 segundos
 
-## Seguridad - Disponibilidad
+## Seguridad - Disponibilidad (DIS)
 
 ### HA-DIS-001
  
@@ -42,7 +44,7 @@
  
 **Como** sistema de monitoreo **cuando** el emparejamiento de candidatos a un perfil solicitado tenga falla de tipo crash **dado que** el motor de emparejamiento se encuentra operando normalmente **quiero que** se notifique al administrador del sistema u operador(es) encargado(s) **para** revisar el funcionamiento del motor de emparejamiento y sus procesos asociados. **Esto debe suceder** el 100% de las veces
 
-## Seguridad - Confidencialidad
+## Seguridad - Confidencialidad (CON)
 
 ### HA-CON-001
  
@@ -56,7 +58,7 @@
  
 **Como** empresa **cuando** almaceno el equipo de trabajo de un proyecto **dado que** módulo de equipos de trabajo se encuentra operando con normalidad **quiero que** solo los usuarios autorizados tengan acceso a ver los datos del equipo de trabajo del proyecto **para** mantener la privacidad de gestión de mis equipos de trabajo. **Esto debe suceder** el 100% de las veces
 
-## Seguridad - Integridad
+## Seguridad - Integridad (INT)
 
 ### HA-INT-001
 
@@ -82,7 +84,7 @@
  
 **Como** usuario **cuando** ingrese al sistema **dado que** sistema se encuentra operando con normalidad **quiero que** existan mecanismos que garanticen que solo yo puedo ingresar con mis datos de acceso **para** evitar ser suplantado. **Esto debe suceder** el 100% de las veces
 
-## Facilidad de modificación
+## Facilidad de modificación (MOD)
 
 ### HA-MOD-001
  
@@ -92,7 +94,7 @@
 
 **Como** funcionario de ABC **cuando** intente modificar el algoritmo de clasificación de candidatos **dado que** el sistema se encuentra operando con normalidad **quiero que** el cambio de algoritmo se realice satisfactoriamente **para** que entre en funcionamiento dentro del proceso de clasificación de candidatos. **Esto debe suceder** en menos de dos horas, sin efectos secundarios
 
-## Interoperabilidad
+## Interoperabilidad (IOP)
 
 ### HA-IOP-001
 
@@ -102,7 +104,7 @@
  
 **Como** módulo de integración **cuando** envíe información de un candidato contratado al sistema de gestión de contratos **dado que** el sistema de gestión de contratos actual se encuentra operando con normalidad **quiero que** reciba la información necesaria de manera completa y correcta **para** sincronizar el sistema con sistemas legados. **Esto debe suceder** el 100% de las veces 
 
-## Usabilidad
+## Usabilidad (USA)
 
 ### HA-USA-001
 
