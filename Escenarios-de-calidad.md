@@ -53,7 +53,7 @@
 | **Fuente**                        | **Estímulo**                                                 | **Artefacto**     | **Ambiente**        |
 | Sistema de monitoreo           | Detecta indisponibilidad        | El sistema        | En estado de degradación   |
 | **Respuesta**                     | **Medida de la Respuesta**                                   |                   |                     |
-| Recuperación del sistema al estado normal   | En menos de 10 minutos   |         |          |
+| Recuperación automática del sistema al estado normal   | En menos de 10 minutos   |         |          |
 
 | ID                                | EC-DIS-004                                                   | Versión           | 1                   |
 | :---                              | :---                                                         | :---              | :---                |
