@@ -12,6 +12,7 @@
 #### [Framework y Ambientes](framework_ambientes)
 ## Requisitos de calidad
 #### [Escenarios de calidad + priorización](Escenarios-de-calidad-y-priorización)
+#### [Priorización de escenarios de calidad](Priorización-de-escenarios-de-calidad)
 #### [Historias de arquitectura + priorización](Historias-de-arquitectura-y-priorización)
 ## Estrategia de pruebas
 #### [Estrategia de pruebas](https://uniandes-my.sharepoint.com/:b:/g/personal/r_lugoq_uniandes_edu_co/EWsBFyVLsvFLipc-mfPtYeQBvj9wn923YvEgOAwqPTQsTw?e=7aHFb0)
