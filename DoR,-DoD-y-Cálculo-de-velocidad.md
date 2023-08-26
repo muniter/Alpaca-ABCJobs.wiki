@@ -1,10 +1,26 @@
 # DoR - Definition of Ready
 
-TODO
+TODO: VALIDAR EN EQUIPO
+
+- Historia de usuario bien definida bajo criterio INVEST
+- Registro de historias de arquitectura relacionadas (o en caso contrario, un mensaje confirmando que no relaciona ninguna)
+- Dependencias identificadas (en caso que existan)
+- Estimación
+- Mockup
+- Criterios de aceptación
+- Historia registrada en Jira bajo la estructura de épica / feature / HU
 
 # DoD - Definicion of Done
 
-TODO
+TODO: VALIDAR EN EQUIPO
+
+- Cumple con los criterios de aceptación
+- Cumple con los requisitos de calidad asociados 
+- Cumple validaciones de código estático
+- Ha sido desplegado en ambiente de pruebas
+- En ambiente de pruebas, cumple con pruebas unitarias satisfactorias y coverage superior al XX %
+- Cumple con tests relacionados de acuerdo a la estrategia de pruebas
+- Ha sido documentado (si aplica)
 
 # Cálculo de velocidad
 
