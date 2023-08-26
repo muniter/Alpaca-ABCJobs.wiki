@@ -11,7 +11,7 @@
 #### [Visión de Arquitectura](vision_arquitectura)
 #### [Framework y Ambientes](framework_ambientes)
 ## Requisitos de calidad
-#### [Escenarios de calidad + priorización](Escenarios-de-calidad)
+#### [Escenarios de calidad](Escenarios-de-calidad)
 #### [Priorización de escenarios de calidad](Priorización-de-escenarios-de-calidad)
 #### [Historias de arquitectura + priorización](Historias-de-arquitectura-y-priorización)
 ## Estrategia de pruebas
