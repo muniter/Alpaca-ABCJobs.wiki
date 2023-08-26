@@ -9,9 +9,9 @@
 
 ## Priorización
 
-Mayor prioridad -> Menor prioridad
-Izquierda -> Derecha
-Arriba -> Abajo
+Mayor prioridad -> Menor prioridad  
+Izquierda -> Derecha  
+Arriba -> Abajo  
 
 ![Priorizacion_Escenarios_Calidad-Priorización drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/a00516da-5d7e-48a0-8485-5d347464cb35)
 
