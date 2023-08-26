@@ -32,7 +32,7 @@
 | **Respuesta**                     | **Medida de la Respuesta**                                   |                   |                     |
 | Recalcula la siguiente pregunta de acuerdo al nivel de adaptación requerido | En menos de 0.5 segundos |         |          |
 
-## Disponibilidad
+## Seguridad - Disponibilidad
 
 | ID                                | EC-DIS-001                                                   | Versión           | 1                   |
 | :---                              | :---                                                         | :---              | :---                |
@@ -69,7 +69,7 @@
 | **Respuesta**                     | **Medida de la Respuesta**                                   |                   |                     |
 | Notificar al administrador del sistema u operador(es) encargado(s)  | El 100% de las veces  |         |          |
 
-## Confidencialidad
+## Seguridad - Confidencialidad
 
 | ID                                | EC-CON-001                                                   | Versión           | 1                   |
 | :---                              | :---                                                         | :---              | :---                |
@@ -92,7 +92,7 @@
 | **Respuesta**                     | **Medida de la Respuesta**                                   |                   |                     |
 | Solo los usuarios autorizados tienen acceso a ver los datos del equipo de trabajo del proyecto.  | El 100% de las veces |         |          |
 
-## Integridad
+## Seguridad - Integridad
 
 | ID                                | EC-INT-001                                                   | Versión           | 1                   |
 | :---                              | :---                                                         | :---              | :---                |
