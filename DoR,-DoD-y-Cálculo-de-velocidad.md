@@ -18,7 +18,7 @@ TODO: VALIDAR EN EQUIPO
 - Cumple con los requisitos de calidad asociados 
 - Cumple validaciones de código estático
 - Ha sido desplegado en ambiente de pruebas
-- En ambiente de pruebas, cumple con pruebas unitarias satisfactorias y coverage superior al XX %
+- Cumple con pruebas unitarias satisfactorias y coverage superior al XX %
 - Cumple con tests relacionados de acuerdo a la estrategia de pruebas
 - Ha sido documentado (si aplica)
 
