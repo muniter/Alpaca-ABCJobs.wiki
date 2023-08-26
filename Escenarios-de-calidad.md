@@ -39,7 +39,7 @@
 | **Fuente**                        | **Estímulo**                                                 | **Artefacto**     | **Ambiente**        |
 | Un usuario         | Accede al sistema de pruebas         | El sistema         | En operación normal  |
 | **Respuesta**                     | **Medida de la Respuesta**                                   |                   |                     |
-| Permite el ingreso al sistema de pruebas  | El 100% de las veces |         |          |
+| Permite el ingreso al sistema de pruebas satisfactoriamente | El 100% de las veces |         |          |
 
 | ID                                | EC-DIS-002                                                   | Versión           | 1                   |
 | :---                              | :---                                                         | :---              | :---                |
