@@ -28,10 +28,10 @@ TODO: VALIDAR EN EQUIPO
 
 ### Estimación de historia de usuario base
 
-TODO: agregar imagen
+![Velocidad_del_equipo_HU_base](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/bd386ab4-6ce9-4b14-8880-eb45db4dc2b6)
 
 ### Cálculo de velocidad del equipo
 
-TODO: agregar imagen
+![Velocidad_del_equipo_puntos_historia](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/9f413932-1300-417e-a5b9-e5911e4e1323)
 
 > Archivo compartido en One Drive: [Cálculo de velocidad](https://uniandes-my.sharepoint.com/:x:/g/personal/r_lugoq_uniandes_edu_co/EbwkE1KvE75DrV18O5UCOOEBHCLgPereyZLVUDpRjncpMQ)
