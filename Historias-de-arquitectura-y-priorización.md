@@ -1,7 +1,7 @@
 # Historias de arquitectura
 
 > HA: Historia de arquitectura  
-> [Backlog de arquitectura priorizado en Jira](https://alpacateam.atlassian.net/jira/software/projects/ABCJOBS/boards/1/backlog?epics=visible&issueType=10012)
+> Backlog de arquitectura priorizado en Jira: [Clic aquí](https://alpacateam.atlassian.net/jira/software/projects/ABCJOBS/boards/1/backlog?epics=visible&issueType=10012)
 
 ## Desempeño - Escalabilidad (ESC)
 
