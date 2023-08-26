@@ -43,6 +43,8 @@ Uno de los desafíos más significativos que se busca abordar es la problemátic
 
 ### Diagramas (con navegación en draw.io)
 
+NOTA: DEBE AUTORIZAR ONEDRIVE E INICIAR SESIÓN CON CUENTA UNIANDES
+
 1. [Diagrama de Contexto][contexto]
 1. [Diagrama de Despliegue][despliegue]
 1. [Diagrama de Componentes][componentes]
@@ -64,7 +66,8 @@ Uno de los desafíos más significativos que se busca abordar es la problemátic
 ---------------
 #### Diagrama de despliegue
 
-![Diagrama de Despliegue drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/be9694a0-cc5f-4b72-bdf6-746093e01261)
+![Diagrama de Despliegue drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/4d7e4801-6e1b-48b5-bf45-e188464f18c4)
+
 
 ---------------
 #### Diagrama de componentes
