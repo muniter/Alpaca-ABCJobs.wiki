@@ -116,6 +116,14 @@
 
 # Priorización de historias de arquitectura en Jira
 
-TODO: agregar imagen de Jira con las historias de arquitectura filtradas y ordenadas en orden de prioridad (prioritarias arriba)
+## Historias de arquitectura priorizadas en Jira
+
+![HAs_priorizadas_Jira](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/0461ed75-29a2-4780-9a3a-62dbcfa623af)
+
+> Ver más grande: clic derecho / abrir imagen en nuevo tab 
+
+## Historias de arquitectura que guían el diseño
+
+![HAs_orientadoras_Jira](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/99e5e4c4-eaec-4012-93a0-355a7cac2663)
 
 > Ver más grande: clic derecho / abrir imagen en nuevo tab 
