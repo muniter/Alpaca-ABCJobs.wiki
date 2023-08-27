@@ -26,4 +26,4 @@ Los siguientes son los framework y el ambiente donde tenemos contemplado desarro
 
 ## Cloud
 
-- AWS: Múltiples servicios, se pueden ver en el [diagrama de despliegue ](./vision_arquitectura.md)
+- AWS: Múltiples servicios, se pueden ver en el [diagrama de despliegue ](./vision_arquitectura#diagrama-de-despliegue)
