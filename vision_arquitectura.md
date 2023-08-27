@@ -66,13 +66,13 @@ NOTA: DEBE AUTORIZAR ONEDRIVE E INICIAR SESIÓN CON CUENTA UNIANDES
 ---------------
 #### Diagrama de despliegue
 
-![Diagrama de Despliegue drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/4d7e4801-6e1b-48b5-bf45-e188464f18c4)
+![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/31bc7bba-24ad-4561-8eb6-4963e1640a17)
 
 
 ---------------
 #### Diagrama de componentes
 
-![Diagrama de Componentes-Final drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/2cc7b9f8-2556-4b4e-ac02-e127f244d02f)
+![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/a5872dfc-d9bc-4665-9975-382d3b5853d6)
 
 ---------------
 #### Diagrama de dominio
