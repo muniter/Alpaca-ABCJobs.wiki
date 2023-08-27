@@ -6,7 +6,7 @@ Los siguientes son los framework y el ambiente donde tenemos contemplado desarro
 
 - Lenguaje: Typescript
 - Framework web: Angular
-- Prubas: Jasmine testing framework (soporta internacionalización)
+- Pruebas: Jasmine testing framework (soporta internacionalización)
 
 ## Móvil
 
