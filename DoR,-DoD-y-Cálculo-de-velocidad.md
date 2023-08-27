@@ -8,7 +8,7 @@
 - Criterios de aceptación
 - Historia registrada en Jira bajo la estructura de épica / feature / HU
 
-# DoD - Definicion of Done
+# DoD - Definition of Done
 
 - Cumple con los criterios de aceptación
 - Cumple con los requisitos de calidad asociados 
