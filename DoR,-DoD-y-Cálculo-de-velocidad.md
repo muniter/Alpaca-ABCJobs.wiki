@@ -1,7 +1,5 @@
 # DoR - Definition of Ready
 
-TODO: VALIDAR EN EQUIPO
-
 - Historia de usuario bien definida bajo criterio INVEST
 - Registro de historias de arquitectura relacionadas (o en caso contrario, un mensaje confirmando que no relaciona ninguna)
 - Dependencias identificadas (en caso que existan)
@@ -12,13 +10,10 @@ TODO: VALIDAR EN EQUIPO
 
 # DoD - Definicion of Done
 
-TODO: VALIDAR EN EQUIPO
-
 - Cumple con los criterios de aceptación
 - Cumple con los requisitos de calidad asociados 
-- Cumple validaciones de código estático
-- Ha sido desplegado en ambiente de pruebas
-- Cumple con pruebas unitarias satisfactorias y coverage superior al XX %
+- Ha sido desplegado en cloud
+- Cumple con pruebas unitarias satisfactorias y coverage superior al 70%
 - Cumple con tests relacionados de acuerdo a la estrategia de pruebas
 - Ha sido documentado (si aplica)
 
