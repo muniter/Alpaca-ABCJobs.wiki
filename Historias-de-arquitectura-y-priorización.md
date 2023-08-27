@@ -119,12 +119,12 @@
 
 ## Historias de arquitectura priorizadas en Jira
 
-![HAs_priorizadas_Jira](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/0461ed75-29a2-4780-9a3a-62dbcfa623af)
+![HAs_priorizadas_Jira](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/5ac3a7d1-2333-4500-9ef4-5c360f864182)
 
 > Ver más grande: clic derecho / abrir imagen en nuevo tab 
 
 ## Historias de arquitectura que guían el diseño
 
-![HAs_orientadoras_Jira](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/99e5e4c4-eaec-4012-93a0-355a7cac2663)
+![HAs_orientadoras_Jira](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/d79d28f4-5881-488f-8d02-b0416537ce58)
 
 > Ver más grande: clic derecho / abrir imagen en nuevo tab 
