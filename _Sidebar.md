@@ -9,6 +9,7 @@
 ### Visión de arquitectura y Desarrollo
 #### [Objetivos y restricciones](Objetivos-y-Restricciones)
 #### [Visión de Arquitectura](vision_arquitectura)
+#### [Arquitectura detallada](arquitectura_detallada)
 #### [Framework y Ambientes](framework_ambientes)
 ## Requisitos de calidad
 #### [Escenarios de calidad](Escenarios-de-calidad)
