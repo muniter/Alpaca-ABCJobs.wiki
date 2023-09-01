@@ -10,19 +10,19 @@ Nuestra arquitectura busca favorecer los siguientes atributos de calidad, el ord
     - Confidencialidad
 4. Modificabilidad
 
-## Vista Funcional
+# Vista Funcional
 
-### [Modelo de Componentes](componentes)
+## [Modelo de Componentes](componentes)
 
-#### Cómo satisface los atributos de calidad ?
+### Cómo satisface los atributos de calidad ?
 
 En el siguiente diagrama podemos ver muchas de las estrategias que utilizamos para satisfacer los atributos de calidad.
 
 Principalmente vemos el estilo de arquitectura de **Microservicios** que nos permite tener una aplicación desacoplada, escalable, fácil de modificar, entre otros.
 
-##### 1. Disponibilidad
+#### 1. Disponibilidad
 
-###### Tácticas:
+##### Tácticas:
 
 1. Detección de fallas / Monitor: El componente API Gateway realiza health checks a los microservicios para detectar fallas y redirigir el tráfico a instancias saludables.
 
@@ -30,28 +30,30 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
     1. Esta táctica no es solo a nivel de los microservicios, sino en cada componente, base de datos, load balancer, almacenamiento de archivos, etc. Se puede ver con más detalles en el diagrama de componentes.
 
-###### Estilos:
+##### Estilos:
 
 1. C&C / Cliente - Servidor: Los clientes (Web y Móvil) se comunican con el API Gateway, este hace un rol de servidor y de cliente, ya que se comunica con los microservicios; estos a su vez también son cliente y servidor dependiendo de sus relaciones.
 
     1. La aplicación del patron cliente y servidor es muy importante para la disponibilidad, pues en nuestro sistema debido al protocolo que se usa (HTTP, más detalle en vista de despliegue).
 
-    2. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que trae muchos beneficios para la disponibilidad.
+1. C&C / Arquitectura orientada a Servicios:
 
-##### 3. Seguridad
-##### 3.1  _Integridad_
-###### Tácticas:
+    1. Favorece la disponibilidad al estar las funcionalidades divididas en diferentes servicios, la degradación de uno no necesariamente implica la degradación de todos.
+
+#### 3. Seguridad
+#### 3.1  Integridad
+##### Tácticas:
 1. Detectar ataques, dentro de esta táctica nos podemos enfocar en Verificar la integridad de los mensajes, mediante el uso de tokens.
 2. Resistir ataques, en la subdivisión enfocada en la Separación de entidades podemos manejar fuentes de procesamiento (microservicios).
 
-###### Estilos:
+##### Estilos:
 1. C&C / Arquitectura orientada a Servicios: los componentes del sistema son servicios lo que trae muchos beneficios para la seguridad.
 2. Comunicación a través de HTTP: El uso de protocolos estándar permite una comunicación segura y confiable.
 
-##### 3.2  _Confidencialidad_
-###### Tácticas:
+#### 3.2  _Confidencialidad_
+##### Tácticas:
 1. Resistir Ataque, orientado a Autorizar actores, esto para asegurarse de que los actores tengan los permisos y niveles de autorización para acceder a la información de perfil.
-###### Estilos:
+##### Estilos:
 1. Comunicación a través de HTTP: El uso de protocolos estándar permite una comunicación segura y confiable.
 
 **Nota:** Si bien el uso de un Componente Autorizador favorecería tanto a la Integridad y confidencialidad, su implementación entra en trade-off con un ASR de latencia que se encuentra priorizado en el inicio del backlog.
@@ -60,14 +62,14 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
 ![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/a5872dfc-d9bc-4665-9975-382d3b5853d6)
 
-##### 2. Modificabilidad
+#### 2. Modificabilidad
 
-###### Tácticas
+##### Tácticas
 
 1. Incrementar Cohesión / Descomposición: Al tener microservicios, cada uno tiene una responsabilidad específica, al ser el dueño de su contexto permite que los cambios del servicio que no rompan su contrato con los demás no afecten el resto del sistema.
 2. Reducir Acoplamiento / Encapsulación: Cada microservicio encapsula su lógica, lo que permite que se puedan modificar sin afectar a los demás.
 
-###### Estilos
+##### Estilos
 
 1. Módulos / Capas: El sistema está dividido en capas, tenemos la persistencia, la lógica en los microservicios, una frontera clara con el API Gateway y la presentación en las aplicaciones web y móvil. Esto favorece de manera importante modificar pues ubica claramente donde pertenece cada operación.
 1. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que trae muchos beneficios para la modificabilidad.
@@ -81,17 +83,17 @@ graph TD
    logica --> persistencia(Persistencia: Base de datos)
 ```
 
-## Vista de Despliegue
+# Vista de Despliegue
 
-### [Diagrama de Despliegue][despliegue]
+## [Diagrama de Despliegue][despliegue]
 
 En este diagrama se pueden ver tácticas y estilos mencionadas en la vista funcional, sin embargo esta vista permite ilustrar temas que no son posibles ver en la vista funcional.
 
-#### Cómo satisface los atributos de calidad ?
+### Cómo satisface los atributos de calidad ?
 
-##### 1. Disponibilidad
+#### 1. Disponibilidad
 
-###### Tácticas:
+##### Tácticas:
 
 1. Deteción de fallas / Monitor: lo podemos ver que hace parte del load balancer, en este caso el AWS ALB, que realiza health checks a las instancias de los microservicios para detectar fallas y redirigir el tráfico a instancias saludables.
 
@@ -106,7 +108,7 @@ En este diagrama se pueden ver tácticas y estilos mencionadas en la vista funci
     1. El servicio de cache es un servicio de AWS por lo cual su disponibilidad es garantizada por SLA de AWS.
     1. El servicio de mensajería es un servicio de AWS por lo cual su disponibilidad es garantizada por SLA de AWS.
 
-###### Estilos:
+##### Estilos:
 
 1. C&C / Cliente - Servidor: Se pueden ver clara las múltiples relaciones cliente servidor:
     - **La importancia de estre patrón radica en:** El uso de protocolos sin estado, como es HTTP es decir si un request de la app móvil llega en una instancia de un microservicio, el siguiente request puede ser respondido por una instancia diferente, por lo cual el reemplazo que es una de las tácticas de disponibilidad es factible y recomendable.
@@ -116,43 +118,42 @@ En este diagrama se pueden ver tácticas y estilos mencionadas en la vista funci
 
     1. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que trae muchos beneficios para la disponibilidad.
 
-##### 2. Modificabilidad
+#### 2. Modificabilidad
 
-###### Tácticas
+##### Tácticas
 
 1. Incrementar Cohesión / Descomposición: En esta vista podemos ver los microservicios claramente, y también podemos observar que los componentes que soportan como load balancer, cache, archivos, son también servicios apartes, lo que hace favorece la modificación independiente.
 
 2. Reducir Acoplamiento / Encapsulación: Cada microservicio es un contenedor, cada servicio está desplegado en infraestructura aparte, por lo cual el lugar donde se realiza las modificaciones está claramente limitado.
 
-###### Estilos
+##### Estilos
 
 1. Módulos / Capas: Las capas son visibles, el almacenamiento está desplegado en servicios apartes, la lógica son los microservicos en contenedores que se pueden desplegar de manera independiente, la interfaz gráfica está aparte donde se puede modificar de manera independiente.
 
 2. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que permite configurar y cambiar cada uno de manera independiente.
 
-##### 3. Seguridad
+#### 3. Seguridad
 
-##### 3.1  _Integridad_
-###### Tácticas:
+#### 3.1  Integridad
+##### Tácticas:
+
 1. Resistir Ataques, Cifrar mediante:
 * ACM para certificados SSL en ALB: Asegura la comunicación entre el cliente y el servidor, cifrando los datos transmitidos, favoreciendo a la integridad.
-###### Estilos:
 
-## _**Ayuda no se que poner aqui**_
+##### Estilos:
 
-##### 3.2  _Confidencialidad_
-###### Tácticas:
+# **Ayuda no se que poner aqui**
+
+#### 3.2 Confidencialidad
+##### Tácticas:
 1. Resistir Ataques, en el caso de Separar entidades, se maneja diferentes espacios de ejecución, contenedores que favorecen a confidencialidad.
 2. Resistir Ataques, mediante Limitar la exposición, el uso de:
 * Una propia VPC limita el acceso solo a los recursos autorizados, proporcionando un ambiente aislado y seguro.
 
-###### Estilos:
+##### Estilos:
 1. El uso de microservicios permite una separación de entidades que favorecen la confidencialidad.
 
-
 ![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/31bc7bba-24ad-4561-8eb6-4963e1640a17)
-
-
 
 
 <!-- Links, poner al final son invisibles -->
