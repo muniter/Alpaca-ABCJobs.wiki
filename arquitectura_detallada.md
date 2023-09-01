@@ -7,6 +7,7 @@ Nuestra arquitectura busca favorecer los siguientes atributos de calidad, el ord
     - Latencia
 3. Seguridad
     - Integridad
+    - Confidencialidad
 4. Modificabilidad
 
 ## Vista Funcional
@@ -35,7 +36,25 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
     1. La aplicación del patron cliente y servidor es muy importante para la disponibilidad, pues en nuestro sistema debido al protocolo que se usa (HTTP, más detalle en vista de despliegue).
 
-    1. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que trae muchos beneficios para la disponibilidad.
+    2. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que trae muchos beneficios para la disponibilidad.
+
+##### 3. Seguridad
+##### 3.1  _Integridad_
+###### Tácticas:
+1. Detectar ataques, dentro de esta táctica nos podemos enfocar en Verificar la integridad de los mensajes, mediante el uso de tokens.
+2. Resistir ataques, en la subdivisión enfocada en la Separación de entidades podemos manejar fuentes de procesamiento (microservicios).
+
+###### Estilos:
+1. C&C / Arquitectura orientada a Servicios: los componentes del sistema son servicios lo que trae muchos beneficios para la seguridad.
+2. Comunicación a través de HTTP: El uso de protocolos estándar permite una comunicación segura y confiable.
+
+##### 3.2  _Confidencialidad_
+###### Tácticas:
+1. Resistir Ataque, orientado a Autorizar actores, esto para asegurarse de que los actores tengan los permisos y niveles de autorización para acceder a la información de perfil.
+###### Estilos:
+1. Comunicación a través de HTTP: El uso de protocolos estándar permite una comunicación segura y confiable.
+
+**Nota:** Si bien el uso de un Componente Autorizador favorecería tanto a la Integridad y confidencialidad, su implementación entra en trade-off con un ASR de latencia que se encuentra priorizado en el inicio del backlog.
 
 **Diagrama de Componentes**
 
@@ -54,6 +73,7 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 1. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que trae muchos beneficios para la modificabilidad.
 
 **Diagrama simplificado de (capas)**: Este diagrama presenta como interactúan las capas generales del sistema, *definiendo una capa como un conjunto de componentes que interactúan entre sí para cumplir una función específica*, no como módulos de software.
+
 
 ```mermaid
 graph TD
@@ -108,7 +128,27 @@ En este diagrama se pueden ver tácticas y estilos mencionadas en la vista funci
 
 1. Módulos / Capas: Las capas son visibles, el almacenamiento está desplegado en servicios apartes, la lógica son los microservicos en contenedores que se pueden desplegar de manera independiente, la interfaz gráfica está aparte donde se puede modificar de manera independiente.
 
-1. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que permite configurar y cambiar cada uno de manera independiente.
+2. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que permite configurar y cambiar cada uno de manera independiente.
+
+##### 3. Seguridad
+
+##### 3.1  _Integridad_
+###### Tácticas:
+1. Resistir Ataques, Cifrar mediante:
+* ACM para certificados SSL en ALB: Asegura la comunicación entre el cliente y el servidor, cifrando los datos transmitidos, favoreciendo a la integridad.
+###### Estilos:
+
+## _**Ayuda no se que poner aqui**_
+
+##### 3.2  _Confidencialidad_
+###### Tácticas:
+1. Resistir Ataques, en el caso de Separar entidades, se maneja diferentes espacios de ejecución, contenedores que favorecen a confidencialidad.
+2. Resistir Ataques, mediante Limitar la exposición, el uso de:
+* Una propia VPC limita el acceso solo a los recursos autorizados, proporcionando un ambiente aislado y seguro.
+
+###### Estilos:
+1. El uso de microservicios permite una separación de entidades que favorecen la confidencialidad.
+
 
 ![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/31bc7bba-24ad-4561-8eb6-4963e1640a17)
 
