@@ -37,6 +37,10 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
     1. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que trae muchos beneficios para la disponibilidad.
 
+**Diagrama de Componentes**
+
+![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/a5872dfc-d9bc-4665-9975-382d3b5853d6)
+
 ##### 2. Modificabilidad
 
 ###### Tácticas
@@ -49,7 +53,13 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 1. Módulos / Capas: El sistema está dividido en capas, tenemos la persistencia, la lógica en los microservicios, una frontera clara con el API Gateway y la presentación en las aplicaciones web y móvil. Esto favorece de manera importante modificar pues ubica claramente donde pertenece cada operación.
 1. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que trae muchos beneficios para la modificabilidad.
 
-![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/a5872dfc-d9bc-4665-9975-382d3b5853d6)
+**Diagrama simplificado de (capas)**: Este diagrama presenta como interactúan las capas generales del sistema, *definiendo una capa como un conjunto de componentes que interactúan entre sí para cumplir una función específica*, no como módulos de software.
+
+```mermaid
+graph TD
+   cliente(Presentación: App Web y Móvil) --> logica(Lógica: Microservicios encabezados por Load Balancer)
+   logica --> persistencia(Persistencia: Base de datos)
+```
 
 ## Vista de Despliegue
 
