@@ -34,7 +34,7 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
 1. C&C / Cliente - Servidor: Los clientes (Web y Móvil) se comunican con el API Gateway, este hace un rol de servidor y de cliente, ya que se comunica con los microservicios; estos a su vez también son cliente y servidor dependiendo de sus relaciones.
 
-    1. La aplicación del patron cliente y servidor es muy importante para la disponibilidad, pues en nuestro sistema debido al protocolo que se usa (HTTP, más detalle en vista de despliegue).
+    1. La aplicación del patron cliente y servidor es muy importante para la disponibilidad, pues en nuestro sistema debido al protocolo que se usa (HTTP, más detalle en vista de despliegue) una instancia del servidor específico no está acoplado a un cliente.
 
 1. C&C / Arquitectura orientada a Servicios:
 
@@ -46,12 +46,12 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
 ##### Tácticas:
 
-1. Detectar ataques, dentro de esta táctica nos podemos enfocar en Verificar la integridad de los mensajes, mediante el uso de tokens.
+1. Detectar ataques, dentro de esta táctica nos podemos enfocar en verificar la integridad de los mensajes, mediante el uso de tokens.
 2. Resistir ataques, en la subdivisión enfocada en la Separación de entidades podemos manejar fuentes de procesamiento (microservicios).
 
 ##### Estilos:
 
-1. C&C / Arquitectura orientada a Servicios: los componentes del sistema son servicios lo que trae muchos beneficios para la seguridad.
+1. C&C / Arquitectura orientada a Servicios: los componentes del sistema son servicios lo que trae muchos beneficios para la seguridad. Debido a que hay isolación en el manejo de los datos entre los diferentes componentes, favoreciendo la integridad de los datos.
 2. Comunicación a través de HTTP: El uso de protocolos estándar permite una comunicación segura y confiable.
 
 #### 3.2 Confidencialidad
@@ -139,16 +139,19 @@ En este diagrama se pueden ver tácticas y estilos mencionadas en la vista funci
 
 #### 3. Seguridad
 
-#### 3.1  Integridad
+#### 3.1 Integridad
 
 ##### Tácticas:
 
 1. Resistir Ataques, Cifrar mediante:
-* ACM para certificados SSL en ALB: Asegura la comunicación entre el cliente y el servidor, cifrando los datos transmitidos, favoreciendo a la integridad.
+
+    1. ACM para certificados SSL en ALB: Asegura la comunicación entre el cliente y el servidor, cifrando los datos transmitidos, favoreciendo a la integridad.
 
 ##### Estilos:
 
-# **Ayuda no se que poner aqui**
+1. C&C / Cliente - Servidor:
+
+    1. La comunicación que es cifrada es la interacción de los clientes (Web y móvil) con el API Gateway, de tal manera que se garantiza la integridad usando certificados confiables emitidos por ACM.
 
 #### 3.2 Confidencialidad
 
