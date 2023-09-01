@@ -29,7 +29,7 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
     1. Esta táctica no es solo a nivel de los microservicios, sino en cada componente, base de datos, load balancer, almacenamiento de archivos, etc. Se puede ver con más detalles en el diagrama de componentes.
 
-###### Patrones:
+###### Estilos:
 
 1. C&C / Cliente - Servidor: Los clientes (Web y Móvil) se comunican con el API Gateway, este hace un rol de servidor y de cliente, ya que se comunica con los microservicios; estos a su vez también son cliente y servidor dependiendo de sus relaciones.
 
@@ -48,7 +48,7 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 1. Incrementar Cohesión / Descomposición: Al tener microservicios, cada uno tiene una responsabilidad específica, al ser el dueño de su contexto permite que los cambios del servicio que no rompan su contrato con los demás no afecten el resto del sistema.
 2. Reducir Acoplamiento / Encapsulación: Cada microservicio encapsula su lógica, lo que permite que se puedan modificar sin afectar a los demás.
 
-###### Patrones
+###### Estilos
 
 1. Módulos / Capas: El sistema está dividido en capas, tenemos la persistencia, la lógica en los microservicios, una frontera clara con el API Gateway y la presentación en las aplicaciones web y móvil. Esto favorece de manera importante modificar pues ubica claramente donde pertenece cada operación.
 1. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que trae muchos beneficios para la modificabilidad.
@@ -65,7 +65,7 @@ graph TD
 
 ### [Diagrama de Despliegue][despliegue]
 
-En este diagrama se pueden ver tácticas y patrones mencionadas en la vista funcional, sin embargo esta vista permite ilustrar temas que no son posibles ver en la vista funcional.
+En este diagrama se pueden ver tácticas y estilos mencionadas en la vista funcional, sin embargo esta vista permite ilustrar temas que no son posibles ver en la vista funcional.
 
 #### Cómo satisface los atributos de calidad ?
 
@@ -86,7 +86,7 @@ En este diagrama se pueden ver tácticas y patrones mencionadas en la vista func
     1. El servicio de cache es un servicio de AWS por lo cual su disponibilidad es garantizada por SLA de AWS.
     1. El servicio de mensajería es un servicio de AWS por lo cual su disponibilidad es garantizada por SLA de AWS.
 
-###### Patrones:
+###### Estilos:
 
 1. C&C / Cliente - Servidor: Se pueden ver clara las múltiples relaciones cliente servidor:
     - **La importancia de estre patrón radica en:** El uso de protocolos sin estado, como es HTTP es decir si un request de la app móvil llega en una instancia de un microservicio, el siguiente request puede ser respondido por una instancia diferente, por lo cual el reemplazo que es una de las tácticas de disponibilidad es factible y recomendable.
@@ -104,7 +104,7 @@ En este diagrama se pueden ver tácticas y patrones mencionadas en la vista func
 
 2. Reducir Acoplamiento / Encapsulación: Cada microservicio es un contenedor, cada servicio está desplegado en infraestructura aparte, por lo cual el lugar donde se realiza las modificaciones está claramente limitado.
 
-###### Patrones
+###### Estilos
 
 1. Módulos / Capas: Las capas son visibles, el almacenamiento está desplegado en servicios apartes, la lógica son los microservicos en contenedores que se pueden desplegar de manera independiente, la interfaz gráfica está aparte donde se puede modificar de manera independiente.
 
