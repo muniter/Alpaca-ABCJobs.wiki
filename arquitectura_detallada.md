@@ -41,16 +41,21 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
     1. Favorece la disponibilidad al estar las funcionalidades divididas en diferentes servicios, la degradación de uno no necesariamente implica la degradación de todos.
 
 #### 3. Seguridad
-#### 3.1  Integridad
+
+#### 3.1 Integridad
+
 ##### Tácticas:
+
 1. Detectar ataques, dentro de esta táctica nos podemos enfocar en Verificar la integridad de los mensajes, mediante el uso de tokens.
 2. Resistir ataques, en la subdivisión enfocada en la Separación de entidades podemos manejar fuentes de procesamiento (microservicios).
 
 ##### Estilos:
+
 1. C&C / Arquitectura orientada a Servicios: los componentes del sistema son servicios lo que trae muchos beneficios para la seguridad.
 2. Comunicación a través de HTTP: El uso de protocolos estándar permite una comunicación segura y confiable.
 
-#### 3.2  _Confidencialidad_
+#### 3.2 Confidencialidad
+
 ##### Tácticas:
 1. Resistir Ataque, orientado a Autorizar actores, esto para asegurarse de que los actores tengan los permisos y niveles de autorización para acceder a la información de perfil.
 ##### Estilos:
@@ -135,6 +140,7 @@ En este diagrama se pueden ver tácticas y estilos mencionadas en la vista funci
 #### 3. Seguridad
 
 #### 3.1  Integridad
+
 ##### Tácticas:
 
 1. Resistir Ataques, Cifrar mediante:
@@ -145,12 +151,15 @@ En este diagrama se pueden ver tácticas y estilos mencionadas en la vista funci
 # **Ayuda no se que poner aqui**
 
 #### 3.2 Confidencialidad
+
 ##### Tácticas:
+
 1. Resistir Ataques, en el caso de Separar entidades, se maneja diferentes espacios de ejecución, contenedores que favorecen a confidencialidad.
 2. Resistir Ataques, mediante Limitar la exposición, el uso de:
 * Una propia VPC limita el acceso solo a los recursos autorizados, proporcionando un ambiente aislado y seguro.
 
 ##### Estilos:
+
 1. El uso de microservicios permite una separación de entidades que favorecen la confidencialidad.
 
 ![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/31bc7bba-24ad-4561-8eb6-4963e1640a17)
