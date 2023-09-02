@@ -142,8 +142,6 @@ graph TD
 
 1. Uso de intermediario: Para romper las dependencias entre cada microservicio y componentes externos al sistema en diseño, se plantea un microservicio con la responsabilidad única de servir de intermediario entre los microservicios de ABC Jobs, y los sistemas legado existentes previamente en la compañía.
 
-2. Adhesión a estándares: Con base en la experiencia del equipo de arquitectura, se determinó que los dos protocolos de comunicación más comunes entre sistemas son HTTP y colas de mensajería, por tanto para el microservicio IntegracionExterna se plantea la capacidad de comunicación con sistemas externos mediante estos dos protocolos, adhiriéndose así a los estándares de la industria, los cuales probablemente también son usados por los sistemas legado a los que se busca integrar.
-
 # Vista de Despliegue
 
 ## [Diagrama de Despliegue][despliegue]
@@ -181,19 +179,28 @@ En este diagrama se pueden ver parte de las tácticas y estilos mencionadas en l
 
     1. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que trae muchos beneficios para la disponibilidad.
 
-#### 2. Modificabilidad
+#### 2. Rendimiento
+#### 2.1 Latencia
 
-##### Tácticas
+##### Tácticas:
 
-1. Incrementar Cohesión / Descomposición: En esta vista podemos ver los microservicios claramente, y también podemos observar que los componentes que soportan como load balancer, cache, archivos, son también servicios apartes, lo que hace favorece la modificación independiente.
+1. Mantenimiento de múltiples copias de datos (caché): Inicialmente, se plantea que el caché explicado previamente en la vista de despliegue sea manejado mediante un servicio de AWS, aunque esta decisión está sujeto a la experimentación y los resultados obtenidos. 
 
-2. Reducir Acoplamiento / Encapsulación: Cada microservicio es un contenedor, cada servicio está desplegado en infraestructura aparte, por lo cual el lugar donde se realiza las modificaciones está claramente limitado.
+2. Reducir la in-dirección: Al igual que fue explicado en la vista de componentes, en esta vista se puede ver también cómo el único intermediario entre el cliente y el microservicio de GestiónEvaluación es el api gateway.
 
-##### Estilos
+##### Estilos:
 
-1. Módulos / Capas: Las capas son visibles, el almacenamiento está desplegado en servicios apartes, la lógica son los microservicos en contenedores que se pueden desplegar de manera independiente, la interfaz gráfica está aparte donde se puede modificar de manera independiente.
+1. C&C / Cliente - Servidor: 
 
-2. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que permite configurar y cambiar cada uno de manera independiente.
+#### 2.2 Escalabilidad
+
+##### Tácticas:
+
+1. Mantenimiento de múltiples copias de computación: Como se puede ver en el diagrama de despliegue, cada microservicio es desplegado mediante el servicio de Elastic Container Service de Amazon, el cual cuenta con un balanceador de carga interno, para distribuir la carga de peticiones entrantes entre las instancias escaladas, ya sea que el tráfico sea externo o interno. La siguiente 
+
+##### Estilos:
+
+1. C&C / Cliente - Servidor: Este estilo favorece de forma clara la escalabilidad, ya que al usar un protocolo sin estado (HTTP), todas las peticiones pueden llegar a cualquier instancia del microservicio escalado; esto es perfectamente compatible con la táctica descrita en el anterior punto, ya que sin importar hacia cuál instancia sea redirigida cada petición, ésta será procesada de manera adecuada.
 
 #### 3. Seguridad
 
@@ -223,6 +230,25 @@ En este diagrama se pueden ver parte de las tácticas y estilos mencionadas en l
 
 1. El uso de microservicios permite una separación de entidades que favorecen la confidencialidad.
 
+#### 4. Modificabilidad
+
+##### Tácticas
+
+1. Incrementar Cohesión / Descomposición: En esta vista podemos ver los microservicios claramente, y también podemos observar que los componentes que soportan como load balancer, cache, archivos, son también servicios apartes, lo que hace favorece la modificación independiente.
+
+2. Reducir Acoplamiento / Encapsulación: Cada microservicio es un contenedor, cada servicio está desplegado en infraestructura aparte, por lo cual el lugar donde se realiza las modificaciones está claramente limitado.
+
+##### Estilos
+
+1. Módulos / Capas: Las capas son visibles, el almacenamiento está desplegado en servicios apartes, la lógica son los microservicos en contenedores que se pueden desplegar de manera independiente, la interfaz gráfica está aparte donde se puede modificar de manera independiente.
+
+2. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que permite configurar y cambiar cada uno de manera independiente.
+
+#### 5. Interoperabilidad
+
+##### Tácticas:
+
+1. Adhesión a estándares: Con base en la experiencia del equipo de arquitectura, se determinó que los dos protocolos de comunicación más comunes entre sistemas son HTTP y colas de mensajería, por tanto para el microservicio IntegracionExterna se plantea la capacidad de comunicación con sistemas externos mediante estos dos protocolos, adhiriéndose así a los estándares de la industria, los cuales probablemente también son usados por los sistemas legado a los que se busca integrar.
 
 <!-- Links, poner al final son invisibles -->
 [componentes]: https://viewer.diagrams.net/?page-id=vUU0g3GaewzG0EPD5WEq&highlight=0000ff&edit=_blank&layers=1&nav=1#Wb!CHHSx1TPF0qLf9H9zh7-DEYzfvZoVS9Nl1LWVCzqvbzVbXAdrR7vT7amSa5r4HWM%2F01KONGRSQY2B54JCY3J5G2M4FQYMXJJJU3
