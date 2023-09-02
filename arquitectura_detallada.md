@@ -80,7 +80,7 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
 ##### Estilos:
 
-
+1. C&C / Cliente - Servidor: La forma en que el estilo cliente-servidor favorece la latencia se muestra con detalle en la Vista de Despliegue.
 
 #### 2.2 Escalabilidad
 
@@ -143,8 +143,6 @@ graph TD
 1. Uso de intermediario: Para romper las dependencias entre cada microservicio y componentes externos al sistema en diseño, se plantea un microservicio con la responsabilidad única de servir de intermediario entre los microservicios de ABC Jobs, y los sistemas legado existentes previamente en la compañía.
 
 2. Adhesión a estándares: Con base en la experiencia del equipo de arquitectura, se determinó que los dos protocolos de comunicación más comunes entre sistemas son HTTP y colas de mensajería, por tanto para el microservicio IntegracionExterna se plantea la capacidad de comunicación con sistemas externos mediante estos dos protocolos, adhiriéndose así a los estándares de la industria, los cuales probablemente también son usados por los sistemas legado a los que se busca integrar.
-
-##### Estilos:
 
 # Vista de Despliegue
 
