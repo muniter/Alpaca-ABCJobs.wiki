@@ -74,9 +74,17 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
 2. Reducir la in-dirección: Teniendo en cuenta que los escenarios de calidad priorizados en los cuales se atiende la calidad están relacionados a la presentación de exámenes y pruebas, se reduce al mínimo la cantidad de intermediarios entre el usuario y el microservicio de GestiónEvaluación, encargado de todo lo relacionado a la presentación de pruebas. 
 
-3. Escalamiento: 
+##### Estilos:
+
+#### 2.2 Escalabilidad
+
+##### Tácticas:
+
+1. Mantenimiento de múltiples copias de computación(caché): Dentro de la arquitectura planeada se contempla la capacidad de cada uno de los microservicios de realizar escalamiento horizontal; esto permite que sean creadas tantas instancias de cada uno como sean necesarias, y la carga sea balanceada de manera efectiva entre las n instancias que existan en cualquier instante de tiempo.
 
 ##### Estilos:
+
+3. Escalamiento: 
 
 #### 3. Seguridad
 
@@ -125,6 +133,16 @@ graph TD
    cliente(Presentación: App Web y Móvil) --> logica(Lógica: Microservicios encabezados por Load Balancer)
    logica --> persistencia(Persistencia: Base de datos)
 ```
+
+#### 5. Interoperabilidad
+
+##### Tácticas:
+
+1. Uso de intermediario: Para romper las dependencias entre cada microservicio y componentes externos al sistema en diseño, se plantea un microservicio con la responsabilidad única de servir de intermediario entre los microservicios de ABC Jobs, y los sistemas legado existentes previamente en la compañía.
+
+2. Adhesión a estándares: Con base en la experiencia del equipo de arquitectura, se determinó que los dos protocolos de comunicación más comunes entre sistemas son HTTP y colas de mensajería, por tanto para el microservicio IntegracionExterna se plantea la capacidad de comunicación con sistemas externos mediante estos dos protocolos, adhiriéndose así a los estándares de la industria, los cuales probablemente también son usados por los sistemas legado a los que se busca integrar.
+
+##### Estilos:
 
 # Vista de Despliegue
 
