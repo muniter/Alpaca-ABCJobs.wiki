@@ -65,6 +65,19 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
     1. Favorece la disponibilidad al estar las funcionalidades divididas en diferentes servicios, la degradación de uno no necesariamente implica la degradación de todos.
 
+#### 2. Rendimiento
+#### 2.1 Latencia
+
+##### Tácticas:
+
+1. Mantenimiento de múltiples copias de datos (caché): El componente GestiónEvaluación cuenta con un sistema de cacheo, para así poder verificar la correctitud de las respuestas enviadas durante la presentación de una prueba; y así mismo para realizar el recálculo de dificultad. Esta táctica favorece la latencia en nuestro caso ya que evita realizar una consulta al almacenamiento en base de datos, y a cambio se realiza una consulta al caché que es significativamente más rápida.
+
+2. Reducir la in-dirección: Teniendo en cuenta que los escenarios de calidad priorizados en los cuales se atiende la calidad están relacionados a la presentación de exámenes y pruebas, se reduce al mínimo la cantidad de intermediarios entre el usuario y el microservicio de GestiónEvaluación, encargado de todo lo relacionado a la presentación de pruebas. 
+
+3. Escalamiento: 
+
+##### Estilos:
+
 #### 3. Seguridad
 
 #### 3.1 Integridad
