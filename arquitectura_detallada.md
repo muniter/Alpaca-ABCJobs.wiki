@@ -10,6 +10,22 @@ Nuestra arquitectura busca favorecer los siguientes atributos de calidad, el ord
     - Confidencialidad
 4. Modificabilidad
 
+# Explicación breve de componentes
+
+### GestiónUsuarios
+
+### GestiónCandidatos
+
+### GestiónEmpresas
+
+### GestiónEvaluaciones
+
+### GestiónProyectos
+
+### GestiónPagos
+
+### IntegracionExterna
+
 # Vista Funcional
 
 ## [Modelo de Componentes](componentes)
