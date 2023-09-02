@@ -190,7 +190,7 @@ En este diagrama se pueden ver parte de las tácticas y estilos mencionadas en l
 
 ##### Estilos:
 
-1. C&C / Cliente - Servidor: 
+1. C&C / Arquitectura orientada a Servicios: Muy de la mano con la escalabilidad y la disponibilidad, el estilo orientado a servicios permite que la carga sea distribuida entre varias instancias de un mismo servicio, permitiendo así una distribución óptima de la carga en momentos críticos, lo cual garantiza suficiencia de recursos computacionales para cumplir con los requerimientos de calidad relacionados a la latencia.
 
 #### 2.2 Escalabilidad
 
