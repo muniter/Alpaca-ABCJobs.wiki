@@ -250,6 +250,10 @@ En este diagrama se pueden ver parte de las tácticas y estilos mencionadas en l
 
 1. Adhesión a estándares: Con base en la experiencia del equipo de arquitectura, se determinó que los dos protocolos de comunicación más comunes entre sistemas son HTTP y colas de mensajería, por tanto para el microservicio IntegracionExterna se plantea la capacidad de comunicación con sistemas externos mediante estos dos protocolos, adhiriéndose así a los estándares de la industria, los cuales probablemente también son usados por los sistemas legado a los que se busca integrar.
 
+##### Estilos:
+
+1. C&C / cliente-servidor + C&C / Publicador - Suscriptor: El microservicio intermediario podrá comunicarse con las aplicaciones legado ya sea mediante el estilo cliente-servidor o mediante el estilo publicador-suscriptor, que son dos de los principales estilos estándares en la industria, lo cual facilita a futuro la integración con nuevos sistemas, ya que probablemente también se comuniquen mediante alguno de estos dos estilos (o los dos).
+
 <!-- Links, poner al final son invisibles -->
 [componentes]: https://viewer.diagrams.net/?page-id=vUU0g3GaewzG0EPD5WEq&highlight=0000ff&edit=_blank&layers=1&nav=1#Wb!CHHSx1TPF0qLf9H9zh7-DEYzfvZoVS9Nl1LWVCzqvbzVbXAdrR7vT7amSa5r4HWM%2F01KONGRSQY2B54JCY3J5G2M4FQYMXJJJU3
 [despliegue]: https://viewer.diagrams.net/?page-id=Ht1M8jgEwFfnCIfOTk4-&highlight=0000ff&edit=_blank&layers=1&nav=1&hide-pages=1#Wb!CHHSx1TPF0qLf9H9zh7-DEYzfvZoVS9Nl1LWVCzqvbzVbXAdrR7vT7amSa5r4HWM%2F01KONGRSTLT35BAZ7EZRE3L6K22LSJ72X3
