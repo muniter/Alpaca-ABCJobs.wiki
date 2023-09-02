@@ -41,7 +41,11 @@ El objetivo del microservicio de integración externa es la comunicación con si
 
 ### Cómo satisface los atributos de calidad ?
 
+**Diagrama de Componentes**
+
 En el siguiente diagrama podemos ver muchas de las estrategias que utilizamos para satisfacer los atributos de calidad.
+
+![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/a5872dfc-d9bc-4665-9975-382d3b5853d6)
 
 Principalmente vemos el estilo de arquitectura de **Microservicios** que nos permite tener una aplicación desacoplada, escalable, fácil de modificar, entre otros.
 
@@ -76,6 +80,8 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
 ##### Estilos:
 
+
+
 #### 2.2 Escalabilidad
 
 ##### Tácticas:
@@ -84,7 +90,7 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
 ##### Estilos:
 
-3. Escalamiento: 
+1. C&C / Publicador - Suscriptor: Como se puede detallar en el diagrama de componentes, entre el microservicio GestionProyectos y GestionPagos, se contempla una cola de mensajería; mediante esta cola se busca que al momento de generar una oleada de solicitudes de pago para todos los recursos asociados a un proyecto, estos mensajes de solicitud sean encolados, y el microservicio de gestión de pagos pueda realizar un escalamiento horizontal, donde cada una de las instancias se suscribe a la cola de mensajería, para así garantizar que todas las solicitudes son procesadas de la manera más rápida posible, según la configuración de escalamiento del microservicio.
 
 #### 3. Seguridad
 
@@ -108,10 +114,6 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 1. Comunicación a través de HTTP: El uso de protocolos estándar permite una comunicación segura y confiable.
 
 **Nota:** Si bien el uso de un Componente Autorizador favorecería tanto a la Integridad y confidencialidad, su implementación entra en trade-off con un ASR de latencia que se encuentra priorizado en el inicio del backlog.
-
-**Diagrama de Componentes**
-
-![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/a5872dfc-d9bc-4665-9975-382d3b5853d6)
 
 #### 4. Modificabilidad
 
@@ -148,7 +150,7 @@ graph TD
 
 ## [Diagrama de Despliegue][despliegue]
 
-En este diagrama se pueden ver tácticas y estilos mencionadas en la vista funcional, sin embargo esta vista permite ilustrar temas que no son posibles ver en la vista funcional.
+En este diagrama se pueden ver parte de las tácticas y estilos mencionadas en la vista funcional, sin embargo esta vista permite ilustrar temas que no son posibles de detallar con claridad en la vista funcional.
 
 ### Cómo satisface los atributos de calidad ?
 
