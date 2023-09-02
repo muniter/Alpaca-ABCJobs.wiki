@@ -150,6 +150,8 @@ graph TD
 
 En este diagrama se pueden ver parte de las tácticas y estilos mencionadas en la vista funcional, sin embargo esta vista permite ilustrar temas que no son posibles de detallar con claridad en la vista funcional.
 
+![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/31bc7bba-24ad-4561-8eb6-4963e1640a17)
+
 ### Cómo satisface los atributos de calidad ?
 
 #### 1. Disponibilidad
@@ -220,8 +222,6 @@ En este diagrama se pueden ver parte de las tácticas y estilos mencionadas en l
 ##### Estilos:
 
 1. El uso de microservicios permite una separación de entidades que favorecen la confidencialidad.
-
-![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/31bc7bba-24ad-4561-8eb6-4963e1640a17)
 
 
 <!-- Links, poner al final son invisibles -->
