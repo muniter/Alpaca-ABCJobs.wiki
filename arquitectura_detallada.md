@@ -5,10 +5,12 @@ Nuestra arquitectura busca favorecer los siguientes atributos de calidad, el ord
 1. Disponibilidad
 2. Rendimiento
     - Latencia
+    - Escalabilidad
 3. Seguridad
     - Integridad
     - Confidencialidad
 4. Modificabilidad
+5- Interoperabiidad
 
 ## Explicación breve de componentes
 
@@ -90,7 +92,7 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
 ![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/a5872dfc-d9bc-4665-9975-382d3b5853d6)
 
-#### 2. Modificabilidad
+#### 4. Modificabilidad
 
 ##### Tácticas
 
