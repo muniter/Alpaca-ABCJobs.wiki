@@ -13,18 +13,25 @@ Nuestra arquitectura busca favorecer los siguientes atributos de calidad, el ord
 ## Explicación breve de componentes
 
 #### GestiónUsuarios
+Se encarga tanto de la creación/modificación/eliminación de usuarios, como de las tareas relacionadas a la autenticación y autorización del sistema.
 
 #### GestiónCandidatos
+Este microservicio está pensado para gestionar toda la información y tareas directamente relacionadas al perfil del candidato en ABC Jobs.
 
 #### GestiónEmpresas
-
-#### GestiónEvaluaciones
+Este microservicio está pensado para gestionar toda la información y tareas directamente relacionadas al perfil las empresas cliente en ABC Jobs.
 
 #### GestiónProyectos
+Este microservicio está pensado para gestionar toda la información y tareas relacionadas a los proyectos creados por las empresas cliente, y los equipos asignados a éstos.
+
+#### GestiónEvaluaciones
+Dentro de este microservicio se planea agrupar todo lo relacionado a las evaluaciones que se realizan a los candidatos; desde las evaluaciones técnicas y psicológicas de clasificación, pasando por la gestión de las pruebas grupales en nube, hasta la recomendación y realización de cursos personalizados para los candidatos.
 
 #### GestiónPagos
+Se deberá encargar de adjudicar los pagos a cada uno de los candidatos contratados por las empresas cliente. Debe realizar también las conversiones de moneda necesarias, y el cálculo de la cantidad de dinero a pagar.
 
 #### IntegracionExterna
+El objetivo del microservicio de integración externa es la comunicación con sistemas legado de la compañía, en especial el sistema contable de la empresa. Este microservicio se comunicará con los servicios legado ya sea mediante HTTP o colas de mensajería según sea necesario para cada sistema legado (no ha sido especificado este dato por el cliente).
 
 # Vista Funcional
 
