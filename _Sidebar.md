@@ -11,6 +11,9 @@
 #### [Visión de Arquitectura](vision_arquitectura)
 #### [Arquitectura detallada](arquitectura_detallada)
 #### [Framework y Ambientes](framework_ambientes)
+### Expermientos
+#### [Expermiento HA-LAT-001](experimento-HA-LAT-001)
+#### [Expermiento HA-DIS-003](experimento-HA-DIS-003)
 ## Requisitos de calidad
 #### [Escenarios de calidad](Escenarios-de-calidad)
 #### [Priorización de escenarios de calidad](Priorización-de-escenarios-de-calidad)
