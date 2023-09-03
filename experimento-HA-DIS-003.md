@@ -8,7 +8,7 @@
 | -------------------------------------- | ------------------------------------------------------------ |
 | Propósito del experimento              | Validar la recuperación automática del sistema a partir de la detección de una falla. |
 | Resultados esperados                   | Estadísticas que presenten resultados de detección de fallas y el tiempo que le toma al sistema recuperarse de la falla |
-| Recursos requeridos                    | Python,FastAPI, Sqlite, Requests, Docker, Linux              |
+| Recursos requeridos                    | Python,FastAPI, Sqlite, Requests, Docker, Linux, AWS ECS              |
 | Elementos de arquitectura involucrados | ASR: ABC debe garantizar que pueda recuperarse de forma automática el sistema para mantener los niveles de disponibilidad.<br />ASR: ABC debe garantizar que se detectan las fallas en el sistema de forma correcta y oportuna. |
 | Esfuerzo estimado                      | 20 Horas                                                     |
 
@@ -36,25 +36,22 @@
 | **Listado de componentes involucrados en el experimento** |                                         |                         |
 | --------------------------------------------------------- | --------------------------------------- | ----------------------- |
 | **Microservicio**                                         | **Propósito y comportamiento esperado** | **Tecnología asociada** |
-|                                                           |                                         |                         |
-|                                                           |                                         |                         |
-|                                                           |                                         |                         |
-|                                                           |                                         |                         |
+| API Gateway                                               | Se espera que a través del subproceso de monitoreo detecte una falla e informe al sistema                                        | Python, FastAPI, Requests  |
+| AWS ECS                                                   | Se espera que el servicio ECS sea informado de la falla e inicie el proceso de reemplazo de instancias | Docker, AWS ECS |
+| Proceso de gestión                                        | Se espera que la disponibilidad del servicio se reestablezca en menos de 10 minutos |                         | Python, FastAPI            |
 
 | **Listado de conectores involucrados en el experimento** |                                         |                         |
 | -------------------------------------------------------- | --------------------------------------- | ----------------------- |
-| **Microservicio**                                        | **Propósito y comportamiento esperado** | **Tecnología asociada** |
-|                                                          |                                         |                         |
-|                                                          |                                         |                         |
-|                                                          |                                         |                         |
-|                                                          |                                         |                         |
+| **Conector**                                             | **Comportamiento deseado en el experimento** | **Tecnología asociada** |
+| Entre el cliente web/movil y el API Gateway. HTTP        | Reciba las peticiones satisfactoriamente | HTTP, TPC/IP, Python, FastAPI, Requests |
+| Entre la API y los micro-servicios. HTTP                 | Detecte servicio no disponible inicialmente, posteriormente se conecte satisfactoriamente | HTTP                    |
 
 ### Tecnologías
 
 | **Tecnologías asociadas al experimento** | **Justificación**               |
 | ---------------------------------------- | ------------------------------- |
 | Lenguajes de programación                | Python                          |
-| Plataforma de despliegue                 | Local, Linux Containers, Docker |
+| Plataforma de despliegue                 | AWS, Linux Containers, Docker |
 | Bases de datos                           | Sqlite                          |
 | Herramientas de análisis                 | Google Sheets, Jupyter Notebook |
 | Librerías                                | Request, SQLite                 |
