@@ -16,8 +16,7 @@
 | --------------------------------- | ------------------------------------------------------------ |
 | Punto de sensibilidad             | Localización del caché como copia de datos estáticos en busca del favorecimiento de baja latencia al ser menor el tiempo de acceso a datos en caché en comparación del tiempo de acceso a base de datos. |
 | Historia de arquitectura asociada | **HA-LAT-001 - Evaluación de correctitud durante el examen teórico en menos de 0.3 segundos<br />** **Como** candidato **cuando** envíe la respuesta a una pregunta del examen teórico **dado que** el módulo de clasificación se encuentra operando normalmente **quiero que** se evalúe la correctitud de la respuesta **para** avanzar con la siguiente pregunta. **Esto debe suceder** en menos de 0.3 segundos <br />
-**HA-LAT-002 - Recálculo de preguntas del examen teórico en menos de 0.5 segundos<br />** **Como** sistema **cuando** termine de evaluar una respuesta **dado que** el módulo de clasificación se encuentra operando normalmente **quiero que** recalcule la siguiente pregunta de acuerdo al nivel de adaptación requerido **para** enviar al solicitante la siguiente pregunta que debe responder. **Esto debe suceder** en menos de 0.5 segundos 
-|
+**HA-LAT-002 - Recálculo de preguntas del examen teórico en menos de 0.5 segundos<br />** **Como** sistema **cuando** termine de evaluar una respuesta **dado que** el módulo de clasificación se encuentra operando normalmente **quiero que** recalcule la siguiente pregunta de acuerdo al nivel de adaptación requerido **para** enviar al solicitante la siguiente pregunta que debe responder. **Esto debe suceder** en menos de 0.5 segundos |
 | Nivel de incertidumbre            | Media; Aunque creemos que el tiempo de acceso será menor mediante el caché local, no estamos seguros de si la diferencia es crítica y puede afectar el cumplimiento del ASR asociado.|
 
 #### Estilos y Tácticas de Arquitectura
