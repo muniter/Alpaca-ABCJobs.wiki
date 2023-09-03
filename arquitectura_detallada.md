@@ -9,7 +9,7 @@ Nuestra arquitectura busca favorecer los siguientes atributos de calidad, el ord
 3. Seguridad
     - Integridad
     - Confidencialidad
-4. Modificabilidad
+4. Modificabilidad  
 5- Interoperabiidad
 
 ## Explicación breve de componentes
