@@ -1,6 +1,8 @@
 # Diseño de Experimento
 
-## Tema: Experimentos de arquitectura - HA-DIS-003 - Recuperación automática del sistema: incertidumbre
+## HA-DIS-003 - Recuperación automática del sistema: incertidumbre
+
+### General
 
 | **Titulo del experimento**             | **Validación de tácticas disponibilidad para favorecer la detección y reparación automática del sistema ** |
 | -------------------------------------- | ------------------------------------------------------------ |
@@ -10,17 +12,21 @@
 | Elementos de arquitectura involucrados | ASR: ABC debe garantizar que pueda recuperarse de forma automática el sistema para mantener los niveles de disponibilidad.<br />ASR: ABC debe garantizar que se detectan las fallas en el sistema de forma correcta y oportuna. |
 | Esfuerzo estimado                      | 20 Horas                                                     |
 
+### Hipótesis
+
 | **Hipótesis de diseño**           |                                                              |
 | --------------------------------- | ------------------------------------------------------------ |
 | Punto de sensibilidad             | Responsabilidad del monitor para detectar una falla que permita al sistema recuperar automáticamente. |
 | Historia de arquitectura asociada | **HA-DIS-003 - Recuperación automática del sistema<br />** **Como** sistema de monitoreo **cuando** detecto indisponibilidad **dado que** el sistema se encuentra en estado de degradación **quiero que** se inicie una recuperación automática del sistema al estado normal **para** habilitar los servicios lo más pronto posible. **Esto debe suceder** en menos de 10 minutos |
 | Nivel de incertidumbre            | Media                                                        |
 
+#### Estilos y Tácticas de Arquitectura
+
 | **Estilos de Arquitectura asociados al experimento**         | **Análisis (Atributos de calidad que favorece y desfavorece)** |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | Componente y Conector: (SOA) Arquitectura orientada a servicios (micro servicios) | Favorece: Disponibilidad y Escalabilidad<br />Desfavorece:  Rendimiento y Facilidad de mantenimiento. |
 
-
+### Componentes y conectores
 
 | **Tácticas de Arquitectura asociadas al experimento** | **Descripción**                                              |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
@@ -42,6 +48,8 @@
 |                                                          |                                         |                         |
 |                                                          |                                         |                         |
 |                                                          |                                         |                         |
+
+### Tecnologías
 
 | **Tecnologías asociadas al experimento** | **Justificación**               |
 | ---------------------------------------- | ------------------------------- |
