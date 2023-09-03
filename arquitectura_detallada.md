@@ -37,7 +37,7 @@ El objetivo del microservicio de integración externa es la comunicación con si
 
 # Vista Funcional
 
-## [Modelo de Componentes](componentes)
+## [Modelo de Componentes][componentes]
 
 ### Cómo satisface los atributos de calidad ?
 
@@ -254,6 +254,32 @@ En este diagrama se pueden ver parte de las tácticas y estilos mencionadas en l
 
 1. C&C / cliente-servidor + C&C / Publicador - Suscriptor: El microservicio intermediario podrá comunicarse con las aplicaciones legado ya sea mediante el estilo cliente-servidor o mediante el estilo publicador-suscriptor, que son dos de los principales estilos estándares en la industria, lo cual facilita a futuro la integración con nuevos sistemas, ya que probablemente también se comuniquen mediante alguno de estos dos estilos (o los dos).
 
+# Vista de Información
+
+## [Modelo de datos][entidad-relacion]
+
+### Cómo satisface los atributos de calidad ?
+
+**Diagrama Entidad-Relación**
+
+En el siguiente diagrama podemos ver las estrategias que utilizamos para satisfacer los atributos de calidad desde el punto de vista de la información
+
+![Diagrama_ER drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/70df26ee-040f-4e45-a21d-8a6a331a147d)
+
+#### Estilo: módulo
+
+1. Modelo de datos: se decide elaborar el modelo entidad-relación con diagramación UML para reflejar la estructura de las entidades de datos y como se relacionan entre si. El modelo refleja las siguientes decisiones de diseño:
+
+- Modelo relacional: enfoque en la integridad referencial
+- Aplicación del proceso de normalización: enfoque en la calidad y consistencia de los datos
+- Notación UML: para mayor facilidad de lectura, principalmente en la cardinalidad de las relaciones
+
+Atributos de calidad impactados:
+
+- Integridad: se aplican técnicas de normalización para garantizar la integridad de los datos en el almacenamiento, evitar datos duplicados, proteger la coherencia de los datos, identificar la dependencia funcional y la integridad referencial a través de las relaciones definidas
+- Facilidad de modificación: el modelo facilita la modificación en tiempo de desarrollo al permitir identificar el impacto que un cambio en una entidad genera en otras entidades, reduce la incertidumbre y promueve la visión holística a tener en cuenta en procesos como testing y resolución temprana de fallas
+
 <!-- Links, poner al final son invisibles -->
 [componentes]: https://viewer.diagrams.net/?page-id=vUU0g3GaewzG0EPD5WEq&highlight=0000ff&edit=_blank&layers=1&nav=1#Wb!CHHSx1TPF0qLf9H9zh7-DEYzfvZoVS9Nl1LWVCzqvbzVbXAdrR7vT7amSa5r4HWM%2F01KONGRSQY2B54JCY3J5G2M4FQYMXJJJU3
 [despliegue]: https://viewer.diagrams.net/?page-id=Ht1M8jgEwFfnCIfOTk4-&highlight=0000ff&edit=_blank&layers=1&nav=1&hide-pages=1#Wb!CHHSx1TPF0qLf9H9zh7-DEYzfvZoVS9Nl1LWVCzqvbzVbXAdrR7vT7amSa5r4HWM%2F01KONGRSTLT35BAZ7EZRE3L6K22LSJ72X3
+[entidad-relacion]: https://viewer.diagrams.net/?page-id=wdT04KaRnNhlIr9BDOeB&highlight=0000ff&edit=_blank&layers=1&nav=1&hide-pages=1#Wb!CHHSx1TPF0qLf9H9zh7-DEYzfvZoVS9Nl1LWVCzqvbzVbXAdrR7vT7amSa5r4HWM%2F01KONGRSTKBVBGZU5HLJCLE5ZSYEWMSV43
