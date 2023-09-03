@@ -27,12 +27,11 @@
 
 | **Tácticas de Arquitectura asociadas al experimento**         | **Descripción** |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| Gestión de recursos - Mantenimiento de múltiples copias de datos | Dado que la información relacionada a la correctitud y nivel de dificultad de las preguntas y respuestas de las pruebas técnicas es información poco propensa a cambiar, y su tiempo de acceso es de alto impacto para el cumplimiento de las historias de arquitectura, la consideramos clara candidata a ser mantenida en caché; de esta forma, se mejora el tiempo
-promedio de respuesta, ya que el tiempo de acceso es significativamente menor en comparación a la base de datos relacional de la aplicación. |
+| Gestión de recursos - Mantenimiento de múltiples copias de datos | Dado que la información relacionada a la correctitud y nivel de dificultad de las preguntas y respuestas de las pruebas técnicas es información poco propensa a cambiar, y su tiempo de acceso es de alto impacto para el cumplimiento de las historias de arquitectura, la consideramos clara candidata a ser mantenida en caché; de esta forma, se mejora el tiempo promedio de respuesta, ya que el tiempo de acceso es significativamente menor en comparación a la base de datos relacional de la aplicación. |
 
 ### Componentes y conectores
 
-| **Listado de componentes involucrados en el experimento** |                                         |                         |
+| **Listado de componentes involucrados en el experimento**                                                                   |
 | --------------------------------------------------------- | --------------------------------------- | ----------------------- |
 | **Microservicio**                                         | **Propósito y comportamiento esperado** | **Tecnología asociada** |
 | GestionEvaluaciones                                       | Se encarga de la realización de los exámenes técnicos, se espera que evalúe la correctitud de una respuesta y recalcule la próxima pregunta según el nivel de dificultad dentro del tiempo límite mediante la utilización del caché. | Python, FastAPI         |
