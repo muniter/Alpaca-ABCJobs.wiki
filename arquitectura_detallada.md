@@ -268,16 +268,32 @@ En el siguiente diagrama podemos ver las estrategias que utilizamos para satisfa
 
 #### Estilo: módulo
 
-1. Modelo de datos: se decide elaborar el modelo entidad-relación con diagramación UML para reflejar la estructura de las entidades de datos y como se relacionan entre si. El modelo refleja las siguientes decisiones de diseño:
+Modelo de datos: se decide elaborar el modelo entidad-relación con diagramación UML para reflejar la estructura de las entidades de datos y como se relacionan entre si. El modelo refleja las siguientes decisiones de diseño:
 
 - Modelo relacional: enfoque en la integridad referencial
 - Aplicación del proceso de normalización: enfoque en la calidad y consistencia de los datos
 - Notación UML: para mayor facilidad de lectura, principalmente en la cardinalidad de las relaciones
 
-Atributos de calidad impactados:
+#### 3. Seguridad
 
-- Integridad: se aplican técnicas de normalización para garantizar la integridad de los datos en el almacenamiento, evitar datos duplicados, proteger la coherencia de los datos, identificar la dependencia funcional y la integridad referencial a través de las relaciones definidas
-- Facilidad de modificación: el modelo facilita la modificación en tiempo de desarrollo al permitir identificar el impacto que un cambio en una entidad genera en otras entidades, reduce la incertidumbre y promueve la visión holística a tener en cuenta en procesos como testing y resolución temprana de fallas
+#### 3.1 Integridad
+
+##### Tácticas:
+
+- se aplican técnicas de normalización para garantizar la integridad de los datos en el almacenamiento, evitar datos duplicados, proteger la coherencia de los datos, identificar la dependencia funcional y la integridad referencial a través de las relaciones definidas
+
+#### 3.2 Confidencialidad
+
+##### Tácticas:
+
+- asignación de responsabilidades: el modelo facilita la identificación y clasificación de datos para que posteriormente puedan ser protegidos en su acceso de manera más granular. Esta capacidad facilita la posterior configuración de acceso a datos a personas y sistemas
+- modelo de datos: facilita la identificación de datos sensibles para definir el grado de controles adicionales que deben tener
+
+#### 4. Modificabilidad
+
+##### Tácticas
+
+- el modelo facilita la modificación en tiempo de desarrollo al permitir identificar el impacto que un cambio en una entidad genera en otras entidades, reduce la incertidumbre y promueve la visión holística a tener en cuenta en procesos como testing y resolución temprana de fallas
 
 <!-- Links, poner al final son invisibles -->
 [componentes]: https://viewer.diagrams.net/?page-id=vUU0g3GaewzG0EPD5WEq&highlight=0000ff&edit=_blank&layers=1&nav=1#Wb!CHHSx1TPF0qLf9H9zh7-DEYzfvZoVS9Nl1LWVCzqvbzVbXAdrR7vT7amSa5r4HWM%2F01KONGRSQY2B54JCY3J5G2M4FQYMXJJJU3
