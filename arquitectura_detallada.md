@@ -86,7 +86,7 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
 ##### Tácticas:
 
-1. Mantenimiento de múltiples copias de computación(caché): Dentro de la arquitectura planeada se contempla la capacidad de cada uno de los microservicios de realizar escalamiento horizontal; esto permite que sean creadas tantas instancias de cada uno como sean necesarias, y la carga sea balanceada de manera efectiva entre las n instancias que existan en cualquier instante de tiempo.
+1. Mantenimiento de múltiples copias de computación: Dentro de la arquitectura planeada se contempla la capacidad de cada uno de los microservicios de realizar escalamiento horizontal; esto permite que sean creadas tantas instancias de cada uno como sean necesarias, y la carga sea balanceada de manera efectiva entre las n instancias que existan en cualquier instante de tiempo.
 
 ##### Estilos:
 
