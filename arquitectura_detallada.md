@@ -132,7 +132,8 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
 ```mermaid
 graph TD
-   cliente(Presentación: App Web y Móvil) --> logica(Lógica: Microservicios encabezados por Load Balancer)
+   cliente(Presentación: App Web y Móvil) --> loadb(Load Balancer: Frontera)
+   loadb --> logica(Lógica: Microservicios)
    logica --> persistencia(Persistencia: Base de datos)
 ```
 
