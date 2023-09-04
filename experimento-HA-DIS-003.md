@@ -8,7 +8,7 @@
 | -------------------------------------- | ------------------------------------------------------------ |
 | Propósito del experimento              | Validar la recuperación automática del sistema a partir de la detección de una falla. |
 | Resultados esperados                   | Estadísticas que presenten resultados de detección de fallas y el tiempo que le toma al sistema recuperarse de la falla |
-| Recursos requeridos                    | Python,FastAPI, Sqlite, Requests, Docker, Linux, AWS ECS              |
+| Recursos requeridos                    | Python,FastAPI, Postgresql, Requests, Docker, Linux, AWS ECS              |
 | Elementos de arquitectura involucrados | ASR: ABC debe garantizar que pueda recuperarse de forma automática el sistema para mantener los niveles de disponibilidad.<br />ASR: ABC debe garantizar que se detectan las fallas en el sistema de forma correcta y oportuna. |
 | Esfuerzo estimado                      | 20 Horas                                                     |
 
@@ -51,8 +51,8 @@
 | **Tecnologías asociadas al experimento** | **Justificación**               |
 | ---------------------------------------- | ------------------------------- |
 | Lenguajes de programación                | Python                          |
-| Plataforma de despliegue                 | AWS, Linux Containers, Docker |
-| Bases de datos                           | Sqlite                          |
+| Plataforma de despliegue                 | AWS, Linux Containers, Docker   |
+| Bases de datos                           | Postgresql                      |
 | Herramientas de análisis                 | Google Sheets, Jupyter Notebook |
-| Librerías                                | Request, SQLite                 |
+| Librerías                                | Request, Postgresql             |
 | Frameworks de desarrollo                 | Fast API                        |
