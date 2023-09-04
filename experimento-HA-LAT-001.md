@@ -34,7 +34,7 @@ sequenceDiagram
     evaluaciones -->> db: Busca la respuesta correcta a la pregunta
     db -->> evaluaciones: Respuesta correcta
     deactivate db
-    evaluaciones ->> apigw: Resultado de la evaluación en menos de 300ms
+    evaluaciones ->> apigw: Resultado de la evaluación
     deactivate evaluaciones
     apigw ->> cliente: Resultado de la evaluación en menos de 300ms
     deactivate apigw
