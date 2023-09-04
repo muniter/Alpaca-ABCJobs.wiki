@@ -4,7 +4,7 @@
 
 ### General
 
-| **Titulo del experimento**             | **Validación de tácticas disponibilidad para favorecer la detección y reparación automática del sistema ** |
+| **Titulo del experimento**             | **Validación de tácticas disponibilidad para favorecer la detección y reparación automática del sistema** |
 | -------------------------------------- | ------------------------------------------------------------ |
 | Propósito del experimento              | Validar la recuperación automática del sistema a partir de la detección de una falla. |
 | Resultados esperados                   | Estadísticas que presenten resultados de detección de fallas y el tiempo que le toma al sistema recuperarse de la falla |
