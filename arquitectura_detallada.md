@@ -143,6 +143,38 @@ graph TD
 
 1. Uso de intermediario: Para romper las dependencias entre cada microservicio y componentes externos al sistema en diseño, se plantea un microservicio con la responsabilidad única de servir de intermediario entre los microservicios de ABC Jobs, y los sistemas legado existentes previamente en la compañía.
 
+#### Diagrama de secuencia
+
+Para ilustrar un poco más como recorre una petición a través de nuestro sistema, se presenta el siguiente diagrama donde los clientes interactuan con el sistema haciendo una evaluación de un candidato/talento.
+
+```mermaid
+sequenceDiagram
+    participant cliente as Cliente HTTP
+    participant apigw as API Gateway
+    participant evaluaciones as Gestión de Evaluaciones
+    participant cache as Cache
+    participant db as Base de Datos
+
+    cliente ->> apigw: Respuesta a la pregunta
+    activate apigw
+    apigw ->> evaluaciones: Respuesta a la pregunta
+    activate evaluaciones
+    evaluaciones -->> cache: Busca la respuesta correcta a la pregunta
+    activate cache
+    cache -->> evaluaciones: Respuesta correcta
+    deactivate cache
+    activate db
+    evaluaciones -->> db: Busca la respuesta correcta a la pregunta
+    db -->> evaluaciones: Respuesta correcta
+    deactivate db
+    evaluaciones ->> apigw: Resultado de la evaluación
+    deactivate evaluaciones
+    apigw ->> cliente: Resultado de la evaluación en menos de 300ms
+    deactivate apigw
+```
+
+Algo importante y que se destaca de nuestro sistema es que todos los componentes que se ven en este diagrama son replicados, hay múltiples copias de computación para cada uno y este es uno de los ejes de nuestro diseño para la escalabilidad y la disponibilidad.
+
 # Vista de Despliegue
 
 ## [Diagrama de Despliegue][despliegue]
