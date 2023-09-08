@@ -181,7 +181,7 @@ Algo importante y que se destaca de nuestro sistema es que todos los componentes
 
 En este diagrama se pueden ver parte de las tácticas y estilos mencionadas en la vista funcional, sin embargo esta vista permite ilustrar temas que no son posibles de detallar con claridad en la vista funcional.
 
-![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/31bc7bba-24ad-4561-8eb6-4963e1640a17)
+![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/8d504696-60f7-48ed-ba83-a032fa25755b)
 
 ### Cómo satisface los atributos de calidad ?
 
