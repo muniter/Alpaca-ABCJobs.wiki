@@ -4,15 +4,17 @@
 
 ### General
 
-| **Titulo del experimento**             | Validar el comportamiento de evaluación de correctitud de una respuesta en sistemas con variable número de respuestas                |
+| **Titulo del experimento**             | Capacidad de componente "Gestor de evaluaciones" para mantener el tiempo de evaluación de correctitud de respuesta  |
 | -------------------------------------- | ------------------------------------------------------------                                                                         |
-| Propósito del experimento              | Validar que el sistema puede cumplir con el tiempo de respuesta sin importar la cantidad posible de preguntas/respuetas que existan. |
-| Resultados esperados                   | Estadísticas que presenten resultados de latencia en sistemas con diferentes números de preguntas/respuestas                         |
-| Recursos requeridos                    | Python, FastAPI, PostgresSQL, Requests, Docker, Linux                                                                                |
-| Elementos de arquitectura involucrados | ASR: ABC Jobs debe evaluar la correctitud de una respuesta en menos de 0.3 segundos                                                  |
-| Esfuerzo estimado                      | 12 Horas                                                                                                                             |
+| Propósito del experimento              | Identificar la métrica asociada al componente donde al incrementar la carga ya no se logre cumplir el requisito de calidad asociado a la evaluación de correctitud de respuesta |
+| Resultados esperados                   | Valor porcentual de procesamiento del componente "Gestor de evaluaciones" para el cual ya no se cumple el requisito de calidad |
+| Recursos requeridos                    | AWS (ECS, Fargate, Elastic Cache, RDS), Linux, Docker, Python, FastAPI, PostgresSQL, Requests |
+| Elementos de arquitectura involucrados | ASR: ABC Jobs debe evaluar la correctitud de una respuesta en menos de 0.3 segundos   |
+| Esfuerzo estimado                      | 20 Horas   |
 
 La secuencia de pasos es la siguiente, y se busca que ocurran muchas peticiones, y hallan muchas respuestas posibles, y que el sistema cumpla con los 300ms de tiempo de respueta máximo.
+
+A continuación se presenta el diagrama de secuencia del proceso de evaluación de correctitud de respuesta sobre el cual se desea experimentar. Sobre este flujo se generarán pruebas de carga hasta que el componente de Gestión de evaluaciones (1 instancia) degrade y dejé de cumplir el ASR
 
 ```mermaid
 sequenceDiagram
@@ -31,12 +33,12 @@ sequenceDiagram
     cache -->> evaluaciones: Respuesta correcta
     deactivate cache
     activate db
-    evaluaciones -->> db: Busca la respuesta correcta a la pregunta
+    evaluaciones -->> db: Busca la respuesta correcta a la pregunta (cuando el cache no la tenga)
     db -->> evaluaciones: Respuesta correcta
     deactivate db
-    evaluaciones ->> apigw: Resultado de la evaluación
+    evaluaciones ->> apigw: Resultado de la evaluación en menos de 300ms
     deactivate evaluaciones
-    apigw ->> cliente: Resultado de la evaluación en menos de 300ms
+    apigw ->> cliente: Resultado de la evaluación 
     deactivate apigw
 ```
 
@@ -44,7 +46,7 @@ sequenceDiagram
 
 | **Hipótesis de diseño**           |                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | --------------------------------- | ------------------------------------------------------------                                                                                                                                                                                                                                                                                                                                                            |
-| Punto de sensibilidad             | Capacidad del servicio Gestión de evaluaciones para cumplir con el tiempo de respuesta                                                                                                                                                                                                                                                                                                                                  |
+| Punto de sensibilidad             | Capacidad del componente de Gestión de evaluaciones para cumplir con el tiempo de respuesta   |
 | Historia de arquitectura asociada | **HA-LAT-001 - Latencia en evaluación de correctitud de una respuesta enviada en examen teórico**<br /> **Como** candidato **cuando** envíe la respuesta a una pregunta del examen teórico **dado que** el módulo de clasificación se encuentra operando normalmente **quiero que** se evalúe la correctitud de la respuesta **para** avanzar con la siguiente pregunta. **Esto debe suceder** en menos de 0.3 segundos |
 | Nivel de incertidumbre            | Media                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
@@ -96,3 +98,14 @@ sequenceDiagram
 | Librerías                                 | Locust, SQLAlchemy, Redis, Faker |
 | Frameworks de desarrollo                  | Fast API                         |
 
+### Distribución de actividades por integrante
+
+| Integrante | Tareas a realizar | Esfuerzo Estimado |
+| ---------- | ----------------- | ----------------- |
+|            | Creación del microservicio de prueba |  | 
+|            | Creación y configuración de ECS |  | 
+|            | Configuración de la base de datos PostgreSQL |  | 
+|            | Configuración de AWS ElasticCache |  | 
+|            | Configuración de caché local |  | 
+|            | Configuración del microservicio para obtención de datos al ejecutar el experimento. |  | 
+|            | Ejecución del experimento y Análisis de resultados |  | 
