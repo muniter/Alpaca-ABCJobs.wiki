@@ -292,53 +292,21 @@ En este diagrama se pueden ver parte de las tácticas y estilos mencionadas en l
 
 ## [Flujo de información][flujo-informacion]
 
-### Cómo satisface los atributos de calidad ?
-
 **Diagrama de flujo de información**
 
 En el siguiente diagrama podemos ver las estrategias que utilizamos para satisfacer los atributos de calidad desde el punto de vista de la información
 
 ![Diagrama_ER-Flujo de información drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/6f3269a1-af01-4b99-a7ae-5f3657997cc6)
 
-#### Estilo: módulo
-
-Modelo de datos: se decide elaborar el modelo de flujo de información con diagramación UML para reflejar las entidades y como fluye la información entre ellos. El modelo refleja las siguientes decisiones de diseño:
-
-- 
-
-#### 1. Disponibilidad
-##### Tácticas
-- 
-
-#### 3. Seguridad
-
-#### 3.1 Integridad
-
-##### Tácticas:
-
-- 
-
-#### 3.2 Confidencialidad
-
-##### Tácticas:
-
-- 
-
-#### 4. Modificabilidad
-
-##### Tácticas
-
-- 
-
 ## [Modelo de datos][entidad-relacion]
-
-### Cómo satisface los atributos de calidad ?
 
 **Diagrama Entidad-Relación**
 
 En el siguiente diagrama podemos ver las estrategias que utilizamos para satisfacer los atributos de calidad desde el punto de vista de la información
 
 ![Diagrama_ER drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/70df26ee-040f-4e45-a21d-8a6a331a147d)
+
+### Cómo satisface los atributos de calidad ?
 
 #### Estilo: módulo
 
