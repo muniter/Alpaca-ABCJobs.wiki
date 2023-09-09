@@ -130,12 +130,7 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 **Diagrama simplificado de (capas)**: Este diagrama presenta como interactúan las capas generales del sistema, *definiendo una capa como un conjunto de componentes que interactúan entre sí para cumplir una función específica*, no como módulos de software.
 
 
-```mermaid
-graph TD
-   cliente(Presentación: App Web y Móvil) --> loadb(Load Balancer: Frontera)
-   loadb --> logica(Lógica: Microservicios)
-   logica --> persistencia(Persistencia: Base de datos)
-```
+![Sin título](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98656893/95457a36-6bc6-4913-90e0-082511c1c67b)
 
 #### 5. Interoperabilidad
 
