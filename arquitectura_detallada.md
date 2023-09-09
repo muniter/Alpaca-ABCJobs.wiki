@@ -92,6 +92,8 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 
 1. C&C / Publicador - Suscriptor: Como se puede detallar en el diagrama de componentes, entre el microservicio GestionProyectos y GestionPagos, se contempla una cola de mensajería; mediante esta cola se busca que al momento de generar una oleada de solicitudes de pago para todos los recursos asociados a un proyecto, estos mensajes de solicitud sean encolados, y el microservicio de gestión de pagos pueda realizar un escalamiento horizontal, donde cada una de las instancias se suscribe a la cola de mensajería, para así garantizar que todas las solicitudes son procesadas de la manera más rápida posible, según la configuración de escalamiento del microservicio.
 
+![Sin título](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98656893/5b4e766f-8205-45c6-92db-8f7fb8843af5)
+
 #### 3. Seguridad
 
 #### 3.1 Integridad
@@ -128,7 +130,6 @@ Principalmente vemos el estilo de arquitectura de **Microservicios** que nos per
 1. C&C / Arquitectura orientada a Servicios: Mencionado anteriormente, los componentes del sistema son servicios lo que trae muchos beneficios para la modificabilidad.
 
 **Diagrama simplificado de (capas)**: Este diagrama presenta como interactúan las capas generales del sistema, *definiendo una capa como un conjunto de componentes que interactúan entre sí para cumplir una función específica*, no como módulos de software.
-
 
 ![Sin título](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98656893/95457a36-6bc6-4913-90e0-082511c1c67b)
 
