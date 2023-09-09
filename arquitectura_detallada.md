@@ -201,7 +201,8 @@ En este diagrama se pueden ver parte de las tácticas y estilos mencionadas en l
     1. El almacenamiento de archivos es un servicio de AWS por lo cual su disponibilidad es garantizada por SLA de AWS.
     1. El servicio de cache es un servicio de AWS por lo cual su disponibilidad es garantizada por SLA de AWS.
     1. El servicio de mensajería es un servicio de AWS por lo cual su disponibilidad es garantizada por SLA de AWS.
-
+1. Recuperación de fallas / Preparación y reparación / Redundancia pasiva
+    1. El servicio de RDS para PostgreSQL utiliza los mecanismos de replicación nativos de PostgreSQL para mantener las réplicas de lectura actualizadas con los cambios en la base de datos de origen, lo cual ayuda a garantizar la disponibilidad, es una redundancia pasiva debido a solo los miembros activos del grupo procesan el tráfico de entrada.
 ##### Estilos:
 
 1. C&C / Cliente - Servidor: Se pueden ver clara las múltiples relaciones cliente servidor:
@@ -306,6 +307,10 @@ Modelo de datos: se decide elaborar el modelo entidad-relación con diagramació
 - Modelo relacional: enfoque en la integridad referencial
 - Aplicación del proceso de normalización: enfoque en la calidad y consistencia de los datos
 - Notación UML: para mayor facilidad de lectura, principalmente en la cardinalidad de las relaciones
+#### 1. Disponibilidad
+##### Tácticas
+1. Recuperación de fallas / Preparación y reparación / Redundancia pasiva
+    El servicio de RDS para PostgreSQL utiliza los mecanismos de replicación nativos de PostgreSQL para mantener las réplicas de lectura actualizadas con los cambios en la base de datos de origen, lo cual ayuda a garantizar la disponibilidad, es una redundancia pasiva debido a solo los miembros activos del grupo procesan el tráfico de entrada.
 
 #### 3. Seguridad
 
