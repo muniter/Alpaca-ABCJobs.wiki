@@ -309,7 +309,7 @@ Modelo de datos: se decide elaborar el modelo entidad-relación con diagramació
 - Notación UML: para mayor facilidad de lectura, principalmente en la cardinalidad de las relaciones
 #### 1. Disponibilidad
 ##### Tácticas
-1. Recuperación de fallas / Preparación y reparación / Redundancia pasiva
+- Recuperación de fallas / Preparación y reparación / Redundancia pasiva
     El servicio de RDS para PostgreSQL utiliza los mecanismos de replicación nativos de PostgreSQL para mantener las réplicas de lectura actualizadas con los cambios en la base de datos de origen, lo cual ayuda a garantizar la disponibilidad, es una redundancia pasiva debido a solo los miembros activos del grupo procesan el tráfico de entrada.
 
 #### 3. Seguridad
