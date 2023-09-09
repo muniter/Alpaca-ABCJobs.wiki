@@ -340,6 +340,7 @@ Modelo de datos: se decide elaborar el modelo entidad-relación con diagramació
 ##### Tácticas
 
 - el modelo facilita la modificación en tiempo de desarrollo al permitir identificar el impacto que un cambio en una entidad genera en otras entidades, reduce la incertidumbre y promueve la visión holística a tener en cuenta en procesos como testing y resolución temprana de fallas
+- se usan ISO en temas como países, ciudades y monedas como mecanismo de estandarización de datos 
 
 <!-- Links, poner al final son invisibles -->
 [componentes]: https://viewer.diagrams.net/?page-id=vUU0g3GaewzG0EPD5WEq&highlight=0000ff&edit=_blank&layers=1&nav=1#Wb!CHHSx1TPF0qLf9H9zh7-DEYzfvZoVS9Nl1LWVCzqvbzVbXAdrR7vT7amSa5r4HWM%2F01KONGRSQY2B54JCY3J5G2M4FQYMXJJJU3
