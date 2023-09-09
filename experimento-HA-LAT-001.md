@@ -7,7 +7,7 @@
 | **Titulo del experimento**             | Capacidad de componente "Gestor de evaluaciones" para mantener el tiempo de evaluación de correctitud de respuesta  |
 | -------------------------------------- | ------------------ |
 | Propósito del experimento              | Identificar la métrica y valor asociados al componente donde al incrementar la carga ya no se logre cumplir el requisito de calidad asociado a la evaluación de correctitud de respuesta                   |
-| Resultados esperados                   | Valor porcentual de procesamiento del componente "Gestor de evaluaciones" para el cual ya no se cumple el requisito de calidad |
+| Resultados esperados                   | Métrica de procesamiento del componente "Gestor de evaluaciones" para la cual ya no se cumple el requisito de calidad |
 | Recursos requeridos                    | AWS (API Gateway, ECS, Fargate, Elastic Cache, RDS), Linux, Docker, Python, FastAPI, PostgresSQL, Requests         |
 | Elementos de arquitectura involucrados | ASR: ABC Jobs debe evaluar la correctitud de una respuesta en menos de 0.3 segundos                            |
 | Esfuerzo estimado                      | 23 horas hombre    |
@@ -46,7 +46,7 @@ sequenceDiagram
 | --------------------------------- | ----------------------------------------------    |
 | Punto de sensibilidad             | La capacidad del componente de Gestión de evaluaciones para cumplir con el tiempo de respuesta está sujeta a un límite de procesamiento por instancia. Este límite debe hallarse para establecer la política de escalabilidad horizontal       |
 | Historia de arquitectura asociada | **HA-LAT-001 - Latencia en evaluación de correctitud de una respuesta enviada en examen teórico**<br /> **Como** candidato **cuando** envíe la respuesta a una pregunta del examen teórico **dado que** el módulo de clasificación se encuentra operando normalmente **quiero que** se evalúe la correctitud de la respuesta **para** avanzar con la siguiente pregunta. **Esto debe suceder** en menos de 0.3 segundos                      |
-| Nivel de incertidumbre            | Media. Debemos confirmar que la degradación del tiempo de respuesta tenga relación directa con el porcentaje de procesamiento por instancia, y debemos hallar dicho valor. En caso que no se cumpla, identificar otra métrica como el número de peticiones concurrentes por minuto                                                      |
+| Nivel de incertidumbre            | Media. Debemos confirmar que la degradación del tiempo de respuesta tenga relación directa con el límite de procesamiento por instancia, y debemos hallar dicho valor. En caso que no se cumpla, identificar otra métrica como el número de peticiones concurrentes por minuto                                                      |
 
 #### Estilos y Tácticas de Arquitectura
 
@@ -67,7 +67,7 @@ sequenceDiagram
 | **Listado de componentes involucrados en el experimento** |             |             |
 | --------------------------------------------------------- | ----------- | ----------- |
 | **Componente**                                            | **Propósito y comportamiento esperado** | **Tecnología asociada**                                                    |
-| Gestión de Evaluaciones                                   | Evaluar correctitud de una respuesta, se espera que lo haga en menos de 300ms en las peticiones iniciales y se degrade su desempeño en porcentajes altos de procesamiento por instancia  | AWS (ECS, Fargate), Linux, Docker, Python, FastAPI                                                                 |
+| Gestión de Evaluaciones                                   | Evaluar correctitud de una respuesta, se espera que lo haga en menos de 300ms en las peticiones iniciales y se degrade su desempeño en altas cargas de procesamiento por instancia  | AWS (ECS, Fargate), Linux, Docker, Python, FastAPI                                                                 |
 | Base de Datos                                             | Entregar información que dice si la respuesta es correcta, se espera que opere con normalidad | AWS (RDS), PostgresSQL                                                                             |
 | Cache                                                     | Cache de las respuestas usadas frecuentemente, se espera que lo haga más rápido que la base de datos | AWS (Elastic cache),  Redis                                                                                   |
 | Cliente HTTP                                              | Enviar HTTP Request con respuestas de preguntas de manera concurrente e incremental hasta degradar los 300ms de respuesta  | Locust (testing)                                                                               |
