@@ -60,17 +60,16 @@
 ### Distribución de actividades por esfuerzo de cada integrante
 
 
-| Integrante | Tareas a realizar                                            | Esfuerzo estimado h/h  |
-| ---------- | ------------------------------------------------------------ | ---------------- |
-|            |     Configuración de AWS API Gateway                         |                 1|
-|            |     Configuración de AWS ECS                                 |                 2|
+| Integrante | Tareas a realizar                                        | Esfuerzo estimado h/h  |
+| ---------- | -------------------------------------------------------- | ---------------- |
+|            | Configuración de AWS API Gateway                         |                 1|
+|            | Configuración de AWS ECS                                 |                 2|
+|            | Configuración de AWS RDS                                 |                 1|
 |            |                              |                 |
 |            |                              |                 |
 |            |                              |                 |
-|            |                              |                 |
-|            |                              |                 |
-|            | Definición de escenarios                                     |                 4|
-|            | Ejecución del experimento y análisis de resultados           |                 4|
-|            |                                                   Total:     |                25|
+|            | Definición de escenarios                                 |                 5|
+|            | Ejecución del experimento y análisis de resultados       |                 5|
+|            |                                                   Total: |                25|
 
 
