@@ -294,9 +294,9 @@ En este diagrama se pueden ver parte de las tácticas y estilos mencionadas en l
 
 **Diagrama de flujo de información**
 
-En el siguiente diagrama podemos ver las estrategias que utilizamos para satisfacer los atributos de calidad desde el punto de vista de la información
+En el siguiente diagrama podemos ver el flujo de información entre componentes
 
-![Diagrama_ER-Flujo de información drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/6f3269a1-af01-4b99-a7ae-5f3657997cc6)
+![Flujo de información drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/5ea0f898-51a5-4e73-984e-3ec44fbc43ea)
 
 ## [Modelo de datos][entidad-relacion]
 
