@@ -69,7 +69,7 @@ sequenceDiagram
 | **Componente**                                            | **Propósito y comportamiento esperado** | **Tecnología asociada**                                                    |
 | Gestión de Evaluaciones                                   | Evaluar correctitud de una respuesta, se espera que lo haga en menos de 300ms en las peticiones iniciales y se degrade su desempeño en porcentajes altos de procesamiento por instancia  | AWS (ECS, Fargate), Linux, Docker, Python, FastAPI                                                                 |
 | Base de Datos                                             | Entregar información que dice si la respuesta es correcta, se espera que opere con normalidad | AWS (RDS), PostgresSQL                                                                             |
-| Cache                                                     | Cache de las respuetas usadas frecuentemente, se espera que lo haga más rápido que la base de datos | AWS (Elastic cache),  Redis                                                                                   |
+| Cache                                                     | Cache de las respuestas usadas frecuentemente, se espera que lo haga más rápido que la base de datos | AWS (Elastic cache),  Redis                                                                                   |
 | Cliente HTTP                                              | Enviar HTTP Request con respuestas de preguntas de manera concurrente e incremental hasta degradar los 300ms de respuesta  | Locust (testing)                                                                               |
 
 | **Listado de conectores involucrados en el experimento** |            |               |
