@@ -12,7 +12,7 @@
 | Elementos de arquitectura involucrados | ASR: ABC Jobs debe evaluar la correctitud de una respuesta en menos de 0.3 segundos                            |
 | Esfuerzo estimado                      | 23 horas hombre    |
 
-A continuación se presenta el diagrama de secuencia del proceso de evaluación de correctitud de respuesta sobre el cual se desea experimentar. Sobre este flujo se generarán pruebas de carga hasta que el componente de Gestión de evaluaciones (1 instancia) degrade y dejé de cumplir el ASR
+A continuación se presenta el diagrama de secuencia del proceso de evaluación de correctitud de respuesta sobre el cual se desea experimentar. Sobre este flujo se generarán pruebas de carga hasta que el componente de Gestión de evaluaciones (1 instancia) se degrade y dejé de cumplir el ASR
 
 ```mermaid
 sequenceDiagram
