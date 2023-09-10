@@ -61,12 +61,11 @@
 
 
 | Integrante | Tareas a realizar                                        | Esfuerzo estimado |
-| ---------- | -------------------------------------------------------- | ---------------- |
-|            | Creación y configuración de AWS API Gateway              |                 3|
-|            | Configuración de AWS ECS                                 |                 2|
-|            | Creación del microservicio                               |                 3|
-|            | Definición de escenarios                                 |                 2|
-|            | Ejecución del experimento y análisis de resultados       |                 7|
-|            |                                                   Total: |                17|
+| ---------- | -------------------------------------------------------- | ----------------  |
+|            | Configuración de AWS                                     | 8                 |
+|            | Creación del microservicio                               | 4                 |
+|            | Definición de escenarios                                 | 3                 |
+|            | Ejecución del experimento y análisis de resultados       | 7                 |
+|            | Total:                                                   | 22                |
 
 
