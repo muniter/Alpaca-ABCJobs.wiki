@@ -14,7 +14,6 @@
 ### Experimientos
 #### [Experimiento HA-LAT-001](experimento-HA-LAT-001)
 #### [Experimiento HA-DIS-003](experimento-HA-DIS-003)
-#### [Experimento HA-LAT-001|HA-LAT-002](experimento-HA-LAT-001_HA-LAT-002)
 ## Requisitos de calidad
 #### [Escenarios de calidad](Escenarios-de-calidad)
 #### [Priorización de escenarios de calidad](Priorización-de-escenarios-de-calidad)
