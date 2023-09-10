@@ -10,7 +10,7 @@
 | Resultados esperados                   | Estadísticas que presenten resultados de detección de fallas y el tiempo que le toma al sistema recuperarse de la falla |
 | Recursos requeridos                    | Python,FastAPI, Postgresql, Requests, Docker, Linux, AWS ECS              |
 | Elementos de arquitectura involucrados | ASR: ABC debe garantizar que pueda recuperarse de forma automática el sistema para mantener los niveles de disponibilidad.<br />ASR: ABC debe garantizar que se detectan las fallas en el sistema de forma correcta y oportuna. |
-| Esfuerzo estimado                      | 17 Horas                                                     |
+| Esfuerzo estimado                      | 22 Horas                                                     |
 
 ### Hipótesis
 
