@@ -32,6 +32,8 @@ TODO: en proceso ...
 
 ### Flujo implementado
 
+Link al repositorio: https://github.com/muniter/Alpaca-ABCJobs/tree/master/experimento1/abcjobs
+
 * Configuración de AWS RDS (100%)
 
 ![rds-1](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/c3c40804-ec0f-4c4e-ac27-4bdab2d62f55)
