@@ -31,7 +31,10 @@
 
 Load Balancer:  
 
+![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/41a327b2-536e-4621-aa8e-ae941d0f4db4)
 
 ECS Servicio:  
+
+![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/4e24109c-8c98-45bb-8e2e-e25c4c7e9686)
 
 
