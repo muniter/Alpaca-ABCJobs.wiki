@@ -27,7 +27,7 @@
     1. Todos los datos almacenados los guarda en un archivo csv.
     1. Imprime datos de los resultados del experimento: tiempo de recuperación, tiempo de degradación, tiempo de detección, etc.
 
-### Fotografías
+### Evidencias
 
 Load Balancer:  
 
@@ -37,4 +37,7 @@ ECS Servicio:
 
 ![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/4e24109c-8c98-45bb-8e2e-e25c4c7e9686)
 
+Resultados del Script:
+
+![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/788d0025-0a1d-4d6c-ac0f-9f68aff357f5)
 
