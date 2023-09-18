@@ -17,7 +17,7 @@
 #### [Experimiento HA-DIS-003](experimento-HA-DIS-003)
 ##### [Experimiento HA-DIS-003 - Ejecución](experimento-HA-DIS-003_ejecucion)
 ### Prototipos
-#### Prototipos (Prototipos)
+#### [Prototipos](Prototipos)
 ## Requisitos de calidad
 #### [Escenarios de calidad](Escenarios-de-calidad)
 #### [Priorización de escenarios de calidad](Priorización-de-escenarios-de-calidad)
