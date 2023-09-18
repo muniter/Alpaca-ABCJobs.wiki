@@ -41,3 +41,7 @@ Resultados del Script:
 
 ![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/788d0025-0a1d-4d6c-ac0f-9f68aff357f5)
 
+Evidencias de proceso de recuperación por eventos:
+
+![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/2c1d472c-889c-4284-a6bb-4b81825aa78b)
+
