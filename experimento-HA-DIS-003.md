@@ -16,9 +16,9 @@
 
 | **Hipótesis de diseño**           |                                                              |
 | --------------------------------- | ------------------------------------------------------------ |
-| Punto de sensibilidad             | La capacidad del sistema para recuperarse de forma automática en un tiempo máximo de 10 minutos luego de que la falla ha sido detectada. |
-| Historia de arquitectura asociada | **HA-DIS-003 - Recuperación automática del sistema<br />** **Como** sistema de monitoreo **cuando** detecto indisponibilidad **dado que** el sistema se encuentra en estado de degradación **quiero que** se inicie una recuperación automática del sistema al estado normal **para** habilitar los servicios lo más pronto posible. **Esto debe suceder** en menos de 10 minutos |
-| Nivel de incertidumbre            | Media. Se debe corroborar que cuando falle el sistema y se encuentre indisponible, esta falla será detectada, inmediatamente luego de la detección de dicha falla inicia el proceso de recuperación. El proceso de recuperación no va superar un tiempo de 10 min, con el objetivo que el sistema se encuentre nuevamente en operación normal. |
+| Punto de sensibilidad             | La capacidad del sistema para recuperarse de forma automática en un tiempo máximo de 5 minutos luego de que la falla ha sido detectada. |
+| Historia de arquitectura asociada | **HA-DIS-003 - Recuperación automática del sistema<br />** **Como** sistema de monitoreo **cuando** detecto indisponibilidad **dado que** el sistema se encuentra en estado de degradación **quiero que** se inicie una recuperación automática del sistema al estado normal **para** habilitar los servicios lo más pronto posible. **Esto debe suceder** en menos de 5 minutos |
+| Nivel de incertidumbre            | Media. Se debe corroborar que cuando falle el sistema y se encuentre indisponible, esta falla será detectada, inmediatamente luego de la detección de dicha falla inicia el proceso de recuperación. El proceso de recuperación no va superar un tiempo de 5 min, con el objetivo que el sistema se encuentre nuevamente en operación normal. |
 
 #### Estilos y Tácticas de Arquitectura
 
@@ -38,7 +38,7 @@
 | **Microservicio**                                         | **Propósito y comportamiento esperado** | **Tecnología asociada** |
 | API Gateway                                               | Se espera que a través del subproceso de monitoreo detecte una falla e informe al sistema                                        | Python, FastAPI, Requests  |
 | AWS ECS                                                   | Se espera que el servicio ECS sea informado de la falla e inicie el proceso de reemplazo de instancias | Docker, AWS ECS |
-| Proceso de gestión                                        | Se espera que la disponibilidad del servicio se reestablezca en menos de 10 minutos |                         | Python, FastAPI            |
+| Proceso de gestión                                        | Se espera que la disponibilidad del servicio se reestablezca en menos de 5 minutos |                         | Python, FastAPI            |
 
 | **Listado de conectores involucrados en el experimento** |                                         |                         |
 | -------------------------------------------------------- | --------------------------------------- | ----------------------- |
