@@ -300,7 +300,7 @@ En el siguiente diagrama podemos ver el flujo de información entre componentes
 
 En el siguiente diagrama podemos ver las estrategias que utilizamos para satisfacer los atributos de calidad desde el punto de vista de la información
 
-![Diagrama_ER drawio](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/98927955/70df26ee-040f-4e45-a21d-8a6a331a147d)
+![Diagrama_ER-ER drawio](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/0b84cf39-5dbd-464f-98db-04e5202b9b48)
 
 ### Cómo satisface los atributos de calidad ?
 
