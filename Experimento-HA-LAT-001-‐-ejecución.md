@@ -33,35 +33,120 @@ TODO: en proceso ...
 
 ### Flujo implementado
 
-Link al repositorio: https://github.com/muniter/Alpaca-ABCJobs/tree/master/experimento1/abcjobs
+- Endpoint del balanceador: http://lb-abcjobs-exp-1-v2-1155292492.us-east-1.elb.amazonaws.com/checkanswer/1/4
 
-* Configuración de AWS RDS (100%)
+- Experimento - directorio principal: https://github.com/muniter/Alpaca-ABCJobs/tree/master/experimento1
+  - Servicio: https://github.com/muniter/Alpaca-ABCJobs/tree/master/experimento1/abcjobs
+  - Análisis - notebook Jupyter: en el notebook se encuentra documentado el código que consume el servicio de manera incremental y concurrente, y genera las gráficas a partir de la respuesta del servicio
+    - https://github.com/muniter/Alpaca-ABCJobs/tree/master/experimento1/analisis 
+
+#### Configuración de AWS RDS 
 
 ![rds-1](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/c3c40804-ec0f-4c4e-ac27-4bdab2d62f55)
 
 ![rds-2](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/753eacc3-cc3f-4448-923a-ea7eb378552b)
 
-* Desarrollo de componente Gestor de evaluaciones (80%)
+#### Desarrollo de componente Gestor de evaluaciones 
 
-![app-1](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/12b93829-8f47-4309-8225-6064aa602f92)
+![servicio](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/953aed93-4e00-4fb9-bdab-0d774f9826d8)
 
-* Desarrollo y despliegue de base de datos (70%)
+#### Desarrollo y despliegue de base de datos 
 
 ![rds-3](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/60279820-2d69-4667-8315-9aa158c2e672)
 
-* Configuración de contenedor (100%)
+#### Configuración de contenedor 
 
-![app-2](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/d8e857d6-d11b-4fad-ad27-b8f9bcfdf49e)
+![docker](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/b93d2659-b743-4514-8e38-b480a83f49b3)
 
-* Configuración de AWS ECS y Fargate
-* Configuración de AWS Elastic Cache
-* Desarrollo de cliente locust
-* Definición de escenarios (entradas, salidas, métricas, ...)
-* Ejecución del experimento y análisis de resultados
+#### Configuración de AWS ECR
 
-## Evidencias
+![ecr](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/e3316109-3d79-4e47-8216-7d524e3e639d)
 
-![api-1](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/bab76772-4bc4-46e6-aa7f-a0e331099650)
+#### Configuración del balanceador de carga
 
-![api-2](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/2ebc387b-333a-4bd1-a309-0e6cc44a60fc)
+![LB-1](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/920eaa0a-7de7-45a1-b522-af70607e1938)
 
+![LB-2](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/3282b78b-e32d-43ea-a6c3-fd1811ebe1d1)
+
+#### Configuración de target
+
+![target-1](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/e535b748-8906-495a-bbfb-e439e1829871)
+
+#### Configuración de tarea - Fargate
+
+![task-fargate](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/67d8c1b5-e714-4229-98da-ea6349bd58b5)
+
+#### Configuración de servicio
+
+![Service-1](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/15c81fad-a456-48e6-bd9c-347c560835fb)
+
+#### Confirmación de ejecución
+
+![ejecución](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/be54cf57-44f1-459f-811c-7e4cb811b2d8)
+
+#### Desarrollo de cliente - notebook Jupyter (el cuaderno se encuentra documentado para más detalles)
+
+![notebook](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/f4c4520d-1113-4dc9-8ad9-2e2d1db8944c)
+
+#### Flujo de análisis
+
+**/checkanswer/{question_id}/{answer_id}**: este servicio evalua la correctitud de la respuesta `{answer_id}` a la pregunta `{question_id}`. Su response es de la forma:  
+
+`response: <Response [200]>, data: {'ok': True, 'status': 'Wrong', 'message': 'Wrong answer', 'latency_ms': 4, 'cpu_perc': 0.61, 'mem_perc': 23.2}`  
+`response: <Response [200]>, data: {'ok': True, 'status': 'Right', 'message': 'Right answer', 'latency_ms': 3, 'cpu_perc': 0.61, 'mem_perc': 23.2}`  
+
+donde se obtiene si la respuesta es correcta o incorrecta `status`, el tiempo `latency_ms` que tardó en validar la correctitud de la respuesta, el porcentaje `cpu_perc` de uso de la cpu y el porcentaje `mem_perc` de memoria de la máquina (*contenedor) donde se ejecuta el servicio 
+
+**call_service(iteration)**: llamado concurrente del servicio de validación de respuesta `/checkanswer`  
+- a partir de la iteración `iteration` calcula el número de llamadas concurrentes `num_async_calls` a ejecutar  
+- genera una lista dinámica de urls con preguntas y respuestas aleatorias  
+- a través de `grequests.get(link)` se realiza el llamado concurrente de las urls generadas  
+- a través de `grequests.map(our_requests)` se obtiene los responses de cada petición  
+
+*El algoritmo de incremento de peticiones concurrentes genera el siguiente resultado:*  
+- peticiones concurrentes: incrementa el número de peticiones concurrentes sumando el número de iteración actual
+- peticiones acumuladas: es la suma de todas las peticiones concurrentes realizadas
+
+| iteración | # peticiones concurrentes | # peticiones acumuladas      |
+|       --: |                       --: |                          --: |
+|         1 |                         1 |                            1 | 
+|         2 |                         3 |                            4 | 
+|         3 |                         6 |                           10 | 
+|         4 |                        10 |                           20 | 
+|         5 |                        15 |                           35 | 
+|         n |            sum(iteracion) | sum(peticiones concurrentes) | 
+
+#### Gráfica
+
+##### Flujo de operación:  
+
+`fig, (ax0, ax1, ax2, ax3) = plt.subplots(4, 1, constrained_layout = True, figsize=(10,7))`:   
+**subplots**: genera 4 filas y 1 columna  
+**fig**: retorna el objeto figura para graficar  
+**ax0, ax1, ax2, ax3**: son las 4 gráficas para concurrencia, latencia, cpu y memoria respectivamente  
+
+`animation.FuncAnimation(fig, update_plot, data_gen, interval=500, repeat=False, cache_frame_data=False)`:  
+**animation.FuncAnimation**: realiza la animación que permite ver como se grafican los resultados a medida que se realizan las peticiones  
+**data_gen**: es la función que genera periódicamente los datos a graficar
+**update_plot**: es la función que refresca la gráfica para cada iteración  
+**interval**: es el intervalo de tiempo en milisegundos entre cada iteración  
+
+`data_gen()`: para cada iteración realiza el llamado del servicio de evaluación de respuesta indicando la iteración correspondiente, obtiene todos los responses y asigna los valores recibidos de latencia, cpu y memoria a los arrays de datos
+
+`update_plot(n)`: a partir del número actual de peticiones concurrentes `n` actualiza cada línea `line[x]` gráfica para los `n` valores actuales
+
+* Ejemplo de gráfica
+
+![grafica](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/48b6c5dc-2b4c-4072-9d08-c05dbda0607c)
+
+#### Definición de escenarios 
+
+| Escenario           | Entradas            | Salidas | 
+| ------------------- | ------------------- | ------- |
+| 5 iteraciones       | 1 contenedor        |         |
+
+#### Ejecución del experimento y análisis de resultados
+
+| Escenario           | Entradas            | Análisis               | Imagen  |
+| ------------------- | ------------------- | ---------------------- | ------- |
+| 5 iteraciones       | 1 contenedor        | Se generan hasta 15 peticiones concurrentes, sin embargo la latencia de evaluación de respuesta se mantiene por debajo de los 300 ms. Se observan picos de cpu, sin embargo son momentaneos y no afectan los promedios. La memoria se mantiene estable. Se cumple el ASR de 300 ms  |  ![1_contenedor_5_iteraciones](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/aec2ed32-a441-4dd8-8932-b345327c5b92)  |
