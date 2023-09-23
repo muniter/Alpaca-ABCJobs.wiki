@@ -27,6 +27,31 @@
     1. Todos los datos almacenados los guarda en un archivo csv.
     1. Imprime datos de los resultados del experimento: tiempo de recuperación, tiempo de degradación, tiempo de detección, etc.
 
+### Diagrama de secuencia del Experimento
+
+```mermaid
+sequenceDiagram
+    participant cl as Cliente HTTP (Script Python)
+    participant lb as Load Balancer
+    participant eval as Gestión de Evaluaciones
+
+    loop Every 30 seconds
+        lb --> eval: Helalthcheck
+        eval ->> lb: Estado de Salud
+    end
+
+    cl -->> lb: Request poniendo servicio en modo unhealthy
+    lb -->> eval: Request poniendo servicio en modo unhealthy
+    loop Every 300ms
+        cl ->> lb: Consultar estado del servicio
+        lb ->> eval: Consultar estado del servicio
+        eval -->> lb: Estado del servicio
+        lb -->> cl: Estado del servicio
+    end
+    eval -->> lb: Response con evidencia de reemplazo de servicio en estado healthy
+    lb -->> cl: Response con evidencia de reemplazo de servicio en estado healthy
+```
+
 ### Evidencias
 
 Load Balancer:  
@@ -45,3 +70,46 @@ Evidencias de proceso de recuperación por eventos:
 
 ![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/2c1d472c-889c-4284-a6bb-4b81825aa78b)
 
+
+### Resultados
+
+En la experiencia encontramos que el tiempo de recuperación está principalmente influenciado por la configuración del healthcheck en load balancer (monitor) de la infraestructura. Por lo cual realizamos el experimento en dos configuraciones.
+
+La configuración 1, que es por defecto es:
+
+| Parametro           | Valor      |
+| ---                 | ---        |
+| Interval            | 30 seconds |
+| Timeout             | 5 seconds  |
+| Unhealthy threshold | 2          |
+| Healthy threshold   | 2          |
+
+La configuración 2, que es la que se usó en el experimento buscando reducir el tiempo de recuperación es:
+
+| Parametro           | Valor      |
+| ---                 | ---        |
+| Interval            | 10 seconds |
+| Timeout             | 5 seconds  |
+| Unhealthy threshold | 2          |
+| Healthy threshold   | 2          |
+
+A partir del experimento tomamos 3 métricas:
+
+1. Tiempo de recuperación: Tiempo que toma el sistema desde que está en modo unhealthy hasta healthy nuevamente en una nueva instancia.
+1. Tiempo de remoción: Tiempo que toma el sistema desde que está en modo unhealthy hasta que la instancia es removida.
+1. Tiempo de reemplazo: Tiempo que toma el sistema desde que está en modo unhealthy hasta que la instancia es reemplazada y responde en modo healthy.
+
+
+
+Tiempo de recuperación: 172 segundos
+Tiempo de remoción: 101 segundos
+Tiempo de reemplazo (entre unresponsive a healthy): 70 segundos
+
+| Configuración | Tiempo de recuperación | Tiempo de remoción | Tiempo de reemplazo |
+| ---           | ---                    | ---                | ---                 |
+| 1.1           | 209s                   | 109s               | 99s                 |
+| 1.2           | 172s                   | 101s               | 70s                 |
+| 1.3           | 127s                   | 69s                | 58s                 |
+| 2.1           | 140s                   | 81s                | 59s                 |
+<!-- | 2.2           | 90s                    | 90s                | 90s                 | -->
+<!-- | 2.3           | 90s                    | 90s                | 90s                 | -->
