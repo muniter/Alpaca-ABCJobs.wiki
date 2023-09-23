@@ -17,7 +17,9 @@
 | Historia de arquitectura asociada | **HA-LAT-001 - Latencia en evaluación de correctitud de una respuesta enviada en examen teórico**<br /> **Como** candidato **cuando** envíe la respuesta a una pregunta del examen teórico **dado que** el módulo de clasificación se encuentra operando normalmente **quiero que** se evalúe la correctitud de la respuesta **para** avanzar con la siguiente pregunta. **Esto debe suceder** en menos de 0.3 segundos                      |
 | Nivel de incertidumbre            | Media. Debemos confirmar que la degradación del tiempo de respuesta tenga relación directa con el límite de procesamiento por instancia, y debemos hallar dicho valor. En caso que no se cumpla, identificar otra métrica como el número de peticiones concurrentes por minuto  |
 
-> Video: explicación del experimento: [experimento 1](https://uniandes-my.sharepoint.com/:v:/g/personal/r_lugoq_uniandes_edu_co/ETtrnaz3_UdIoVVepzmKAjoBDzstLA-uZUq_Oe_Ka2xM2Q) 
+## Video de explicación del experimento
+
+> Flujo del experimento: [experimento 1](https://uniandes-my.sharepoint.com/:v:/g/personal/r_lugoq_uniandes_edu_co/ETtrnaz3_UdIoVVepzmKAjoBDzstLA-uZUq_Oe_Ka2xM2Q) 
 
 ## Análisis de los resultados obtenidos
 
