@@ -139,14 +139,10 @@ donde se obtiene si la respuesta es correcta o incorrecta `status`, el tiempo `l
 
 ![grafica](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/48b6c5dc-2b4c-4072-9d08-c05dbda0607c)
 
-#### Definición de escenarios 
-
-| Escenario           | Entradas            | Salidas | 
-| ------------------- | ------------------- | ------- |
-| 5 iteraciones       | 1 contenedor        |         |
-
-#### Ejecución del experimento y análisis de resultados
+#### Escenarios, ejecución y análisis de resultados
 
 | Escenario           | Entradas            | Análisis               | Imagen  |
 | ------------------- | ------------------- | ---------------------- | ------- |
-| 5 iteraciones       | 1 contenedor        | Se generan hasta 15 peticiones concurrentes, sin embargo la latencia de evaluación de respuesta se mantiene por debajo de los 300 ms. Se observan picos de cpu, sin embargo son momentaneos y no afectan los promedios. La memoria se mantiene estable. Se cumple el ASR de 300 ms  |  ![1_contenedor_5_iteraciones](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/aec2ed32-a441-4dd8-8932-b345327c5b92)  |
+| 5 iteraciones       | 1 contenedor <br> menos de 10 preguntas en bd  | Se generan hasta 15 peticiones concurrentes, sin embargo la latencia de evaluación de respuesta se mantiene por debajo de los 300 ms. Se observan picos de cpu, sin embargo son momentaneos y no afectan los promedios. La memoria se mantiene estable. Se cumple el ASR de 300 ms  |  ![1_contenedor_5_iteraciones](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/aec2ed32-a441-4dd8-8932-b345327c5b92)  |
+| 10 iteraciones      | 1 contenedor <br> menos de 10 preguntas en bd  | Se generan hasta 55 peticiones concurrentes, sin embargo se mantiene el comportamiento de latencia, cpu y memoria. Se cumple el ASR de 300 ms  | ![1_contenedor_10_iteraciones](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/7670422d-9124-4231-ae64-9684a2879950) |
+| 15 iteraciones      | 1 contenedor <br> menos de 10 preguntas en bd  | Se generan hasta 55 peticiones concurrentes, sin embargo se mantiene el comportamiento de latencia, cpu y memoria. Se cumple el ASR de 300 ms  | ![1_contenedor_10_iteraciones](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/7670422d-9124-4231-ae64-9684a2879950) |
