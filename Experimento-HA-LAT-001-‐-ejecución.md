@@ -25,9 +25,9 @@
 
 La hipótesis de diseño se refuta a causa de no encontrar correlación oportuna del procesamiento con la demanda, sin embargo, se logra identificar una correlación entre capacidad de máquina con cantidad de peticiones que un contenedor puede llegar a atender, de esta forma, aunque se refuta la hipótesis, si se logra el propósito del experimento y se identifica la configuración estimada de escalamiento horizontal:
 
-> métrica: 50 peticiones concurrentes
-> número mínimo de contenedores: 2
-> auto-scaling: mínimo: 2, máximo: 3
+> métrica: 50 peticiones concurrentes  
+> número mínimo de contenedores: 2  
+> auto-scaling: mínimo: 2, máximo: 3  
 
 ### Impacto en la arquitectura
 
