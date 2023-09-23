@@ -181,3 +181,16 @@ donde se obtiene si la respuesta es correcta o incorrecta `status`, el tiempo `l
 | 20 iteraciones      | 2 contenedores <br> menos de 10 preguntas en bd  | Se generan hasta 155 peticiones concurrentes antes de generar indisponibilidad y reemplazo de instancias. El comportamiento se mantiene, altos picos de latencia durante el reemplazo de instancias y tiempos bajos nuevamente al reestablecerse. **No se cumple el ASR de 300 ms** | ![2_contenedor_20_iteraciones](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/26e576f9-7b16-4a06-b047-cab904a62aa8) |
 
 Plataforma: mantiene un comportamiento similar, no se identifica afectación significativa
+
+##### Escenarios con 2 contenedores y autoscaling
+
+![autosc_contenedor_config](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/f371262a-ed0d-407d-8f0e-90bc03c98c5f)
+
+| Escenario           | Entradas            | Análisis               | Imagen  |
+| ------------------- | ------------------- | ---------------------- | ------- |
+| 5 iteraciones       | 2 contenedores + autoscaling a 3 <br> menos de 10 preguntas en bd  | Se observa alto desempeño de latencia cercana a 0. Se cumple el ASR de 300 ms | ![autosc_contenedor_5_iteraciones](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/394060b6-b790-4b62-b145-47a8cfe179ab) |
+| 10 iteraciones      | 2 contenedores + autoscaling a 3 <br> menos de 10 preguntas en bd  | Mantiene resultados de latencia bajo el umbral con pocos picos. Se cumple el ASR de 300 ms | ![autosc_contenedor_10_iteraciones](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/15024baf-09f2-47de-bc0d-36c09688b252) |
+| 15 iteraciones      | 2 contenedores + autoscaling a 3 <br> menos de 10 preguntas en bd  | Mantiene resultados de latencia bajo el umbral con tendencia al alza al final. Se cumple el ASR de 300 ms | ![autosc_contenedor_15_iteraciones](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/cdb0869b-2895-46c3-b260-27e20e22b5bf) |
+| 20 iteraciones      | 2 contenedores + autoscaling a 3 <br> menos de 10 preguntas en bd  | Mantiene resultados de latencia cercanos al umbral con algunos picos que lo sobrepasan, sin embargo, en términos generales se cumple el ASR de 300 ms a través del uso de múltiples copias de procesamiento y auto escalamiento horizontal. Para este punto, se alcanzan a ejecutar hasta 200 peticiones concurrentes | ![autosc_contenedor_20_iteraciones](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/3b27cd1c-d057-4eff-ab46-ca69e3027379) |
+
+Plataforma: mantiene un comportamiento similar, no se identifica afectación significativa
