@@ -8,6 +8,7 @@
 | Resultados esperados                   | Métrica de procesamiento del componente "Gestor de evaluaciones" para la cual ya no se cumple el requisito de calidad |
 | Recursos obtenidos                     | TODO: en proceso ...         |
 | Esfuerzo total invertido               | TODO: en proceso ...         |
+| Video: explicación del experimento     | [experimento 1](https://uniandes-my.sharepoint.com/:v:/g/personal/r_lugoq_uniandes_edu_co/ETtrnaz3_UdIoVVepzmKAjoBDzstLA-uZUq_Oe_Ka2xM2Q) |
 
 ## Hipótesis
 
