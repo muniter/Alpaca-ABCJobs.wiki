@@ -12,6 +12,10 @@
 
 ## Ejecución
 
+### Video de explicación del experimento
+
+[Video de explicación del experimento](https://youtu.be/n2J94-49AiM)
+
 ### Montaje de infraestructura
 
 1. Se realizó un montaje de [infraestructura como código](https://github.com/miso-alejosaur/Alpaca-ABCJobs/blob/master/infra/cdk/lib/infra-stack.ts)
