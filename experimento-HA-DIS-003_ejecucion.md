@@ -71,45 +71,52 @@ Evidencias de proceso de recuperación por eventos:
 ![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/2c1d472c-889c-4284-a6bb-4b81825aa78b)
 
 
-### Resultados
+### Análisis de Resultados
 
-En la experiencia encontramos que el tiempo de recuperación está principalmente influenciado por la configuración del healthcheck en load balancer (monitor) de la infraestructura. Por lo cual realizamos el experimento en dos configuraciones.
+A través de nuestro experimento, identificamos que el tiempo de recuperación está estrechamente relacionado con la configuración del "healthcheck" en el load balancer de nuestra infraestructura. Con este entendimiento, decidimos llevar a cabo pruebas con dos configuraciones distintas.
 
-La configuración 1, que es por defecto es:
+**Configuración Predeterminada (1):**
 
-| Parametro           | Valor      |
-| ---                 | ---        |
-| Interval            | 30 seconds |
-| Timeout             | 5 seconds  |
-| Unhealthy threshold | 2          |
-| Healthy threshold   | 2          |
+| Parámetro            | Valor      |
+| -------------------- | ---------- |
+| Intervalo            | 30 segundos|
+| Timeout              | 5 segundos |
+| Umbral de no salud   | 2          |
+| Umbral de salud      | 2          |
 
-La configuración 2, que es la que se usó en el experimento buscando reducir el tiempo de recuperación es:
+**Configuración Modificada (2):** 
+(Esta configuración se diseñó con el objetivo de reducir el tiempo de recuperación)
 
-| Parametro           | Valor      |
-| ---                 | ---        |
-| Interval            | 10 seconds |
-| Timeout             | 5 seconds  |
-| Unhealthy threshold | 2          |
-| Healthy threshold   | 2          |
+| Parámetro            | Valor       |
+| -------------------- | ----------  |
+| Intervalo            | 10 segundos |
+| Timeout              | 5 segundos  |
+| Umbral de no salud   | 2           |
+| Umbral de salud      | 2           |
 
-A partir del experimento tomamos 3 métricas:
+De estas pruebas, derivamos tres métricas esenciales:
 
-1. Tiempo de recuperación: Tiempo que toma el sistema desde que está en modo unhealthy hasta healthy nuevamente en una nueva instancia.
-1. Tiempo de remoción: Tiempo que toma el sistema desde que está en modo unhealthy hasta que la instancia es removida.
-1. Tiempo de reemplazo: Tiempo que toma el sistema desde que está en modo unhealthy hasta que la instancia es reemplazada y responde en modo healthy.
+1. **Tiempo de Recuperación:** Duración desde que el sistema entra en un estado "no saludable" hasta que se restaura a un estado "saludable" en una nueva instancia.
+1. **Tiempo de Remoción:** Duración desde que el sistema entra en un estado "no saludable" hasta que la instancia problemática se retira.
+1. **Tiempo de Reemplazo:** Duración desde que el sistema entra en un estado "no saludable" hasta que se sustituye la instancia y esta retorna un estado "saludable".
 
+Basándonos en estas métricas, realizamos tres mediciones para cada configuración:
 
+| Config. | Tiempo de Recuperación | Tiempo de Remoción | Tiempo de Reemplazo |
+| ------- | ---------------------- | ------------------ | ------------------- |
+| 1.1     | 209s                   | 109s               | 99s                 |
+| 1.2     | 172s                   | 101s               | 70s                 |
+| 1.3     | 171s                   | 103s               | 68s                 |
+| 2.1     | 140s                   | 81s                | 59s                 |
+| 2.2     | 155s                   | 77s                | 78s                 |
+| 2.3     | 123s                   | 65s                | 58s                 |
 
-Tiempo de recuperación: 172 segundos
-Tiempo de remoción: 101 segundos
-Tiempo de reemplazo (entre unresponsive a healthy): 70 segundos
+Nuestros datos revelan que, con la configuración predeterminada (1), el tiempo promedio de recuperación ronda los 200 segundos. Al ajustar la configuración (2), logramos reducir el tiempo en aproximadamente 50 segundos. Esta optimización es significativa, ya que nos permite alcanzar una recuperación en solo la mitad del tiempo estipulado en el ASR, brindándonos un margen adicional en caso de que la infraestructura experimente retrasos.
 
-| Configuración | Tiempo de recuperación | Tiempo de remoción | Tiempo de reemplazo |
-| ---           | ---                    | ---                | ---                 |
-| 1.1           | 209s                   | 109s               | 99s                 |
-| 1.2           | 172s                   | 101s               | 70s                 |
-| 1.3           | 127s                   | 69s                | 58s                 |
-| 2.1           | 140s                   | 81s                | 59s                 |
-<!-- | 2.2           | 90s                    | 90s                | 90s                 | -->
-<!-- | 2.3           | 90s                    | 90s                | 90s                 | -->
+#### Impactos en la arquitectura
+
+El experimento HA-DIS-003 nos ha brindado insights valiosos respecto a cómo nuestra arquitectura responde frente a fallos. Uno de los principales descubrimientos es la capacidad innata del sistema de recuperarse de fallos sin la necesidad de tener instancias en espera o "hot standby". Esta característica no solo es coste-eficiente, sino que también maximiza el uso de recursos, permitiendo que la infraestructura sea más sostenible y manejable a largo plazo.
+
+Antes de este experimento, había una cierta incertidumbre sobre si la arquitectura podría sostenerse adecuadamente bajo escenarios de falla. Ahora, al haber clarificado y probado cómo se comporta y recupera el sistema, nos sentimos más seguros sobre la robustez y confiabilidad del diseño arquitectónico que hemos escogido.
+
+La habilidad de configurar nuestro sistema para una rápida recuperación, y entender cuán rápido puede hacerlo, no solo nos brinda la ventaja de reducir los tiempos de inactividad, sino que también confirma que hemos tomado una decisión arquitectónica acertada. Esta certeza nos permite avanzar en el desarrollo y despliegue del sistema con más confianza, sabiendo que nuestros usuarios experimentarán mínimas interrupciones y que el sistema puede auto-recuperarse en tiempos aceptables, garantizando así una experiencia de usuario fluida y confiable.
