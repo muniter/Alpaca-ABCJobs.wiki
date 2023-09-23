@@ -70,6 +70,9 @@ Evidencias de proceso de recuperación por eventos:
 
 ![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/2c1d472c-889c-4284-a6bb-4b81825aa78b)
 
+Evidencias de mediciones de tiempos:
+
+[Archivo comprimido con csv de cada medición](./evidencias_experimento.zip)
 
 ### Análisis de Resultados
 
