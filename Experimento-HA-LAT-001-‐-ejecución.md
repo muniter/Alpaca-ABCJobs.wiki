@@ -6,9 +6,8 @@
 | -------------------------------------- | ------------------ |
 | Propósito del experimento              | Identificar la métrica y valor asociados al componente donde al incrementar la carga ya no se logre cumplir el requisito de calidad asociado a la evaluación de correctitud de respuesta                   |
 | Resultados esperados                   | Métrica de procesamiento del componente "Gestor de evaluaciones" para la cual ya no se cumple el requisito de calidad |
-| Recursos obtenidos                     | TODO: en proceso ...         |
-| Esfuerzo total invertido               | TODO: en proceso ...         |
-| Video: explicación del experimento     | [experimento 1](https://uniandes-my.sharepoint.com/:v:/g/personal/r_lugoq_uniandes_edu_co/ETtrnaz3_UdIoVVepzmKAjoBDzstLA-uZUq_Oe_Ka2xM2Q) |
+| Resultados obtenidos                   | La hipótesis de diseño no se cumplió ya que se esperaba que el porcentaje de cpu tuviera una correlación directa con la alta demanda por peticiones concurrentes incrementales, sin embargo, los experimentos mostraron que el valor de cpu es un valor estadístico de los últimos x minutos, por lo tanto no es una buena medida para escenarios donde pueda cambiar la demanda abruptamente, en cambio si lo es en escenarios donde la demanda se incremente paulatinamente, lo cual permite calcular una estadística más oportuna e incrementar la capacidad en esa misma medida. <br> Al refutar la hipótesis de diseño, el experimento mostró resultados consistentes asociados al número de peticiones que recibe, es decir, al ejecutar varias veces el experimento con los mismos parámetros, se mantenian resultados similares. Lo anterior permitió identificar que la métrica más cercana para indicar cuando incrementar la carga, es la cantidad de request concurrentes. <br> **Métrica de incremento de carga: cantidad de requests concurrentes** - se evidencia que una máquina micro de AWS con bajas características es capaz de atender hasta aproximadamente 60 peticiones concurrentes cumpliendo el ASR de 300 ms y sin generar indisponibilidad ni reemplazo de la instancia, por lo tanto un valor estimado para realizar escalamiento horizontal son 50 requests concurrentes. <br> Por otra parte, se evidencia un muy buen desempeño del sistema al mantener una copia de procesamiento activa (es decir, 2 contenedores) desde el inicio, ya que la distribución de carga impacta significativamente en la latencia de evaluación de respuesta y en el uso de la capacidad de los contenedores; además permite usar la métrica de incremento de carga de 50 requests (límite para 1 contenedor) de tal forma que el sistema de auto escalamiento logre capturar el evento y oportunamente haya creado la instancia cuando la demanda ya se acerque a los 150 request que es capaz de responder con dos contenedores |
+| Esfuerzo total invertido               | 30 horas hombre        |
 
 ## Hipótesis
 
@@ -16,20 +15,27 @@
 | --------------------------------- | ----------------------------------------------    |
 | Punto de sensibilidad             | La capacidad del componente de Gestión de evaluaciones para cumplir con el tiempo de respuesta está sujeta a un límite de procesamiento por instancia. Este límite debe hallarse para establecer la política de escalabilidad horizontal       |
 | Historia de arquitectura asociada | **HA-LAT-001 - Latencia en evaluación de correctitud de una respuesta enviada en examen teórico**<br /> **Como** candidato **cuando** envíe la respuesta a una pregunta del examen teórico **dado que** el módulo de clasificación se encuentra operando normalmente **quiero que** se evalúe la correctitud de la respuesta **para** avanzar con la siguiente pregunta. **Esto debe suceder** en menos de 0.3 segundos                      |
-| Nivel de incertidumbre            | Media. Debemos confirmar que la degradación del tiempo de respuesta tenga relación directa con el límite de procesamiento por instancia, y debemos hallar dicho valor. En caso que no se cumpla, identificar otra métrica como el número de peticiones concurrentes por minuto                                                      |
+| Nivel de incertidumbre            | Media. Debemos confirmar que la degradación del tiempo de respuesta tenga relación directa con el límite de procesamiento por instancia, y debemos hallar dicho valor. En caso que no se cumpla, identificar otra métrica como el número de peticiones concurrentes por minuto  |
+
+> Video: explicación del experimento: [experimento 1](https://uniandes-my.sharepoint.com/:v:/g/personal/r_lugoq_uniandes_edu_co/ETtrnaz3_UdIoVVepzmKAjoBDzstLA-uZUq_Oe_Ka2xM2Q) 
 
 ## Análisis de los resultados obtenidos
 
 ### Confirmación de la hipótesis de diseño
 
-TODO: en proceso ...
+La hipótesis de diseño se refuta a causa de no encontrar correlación oportuna del procesamiento con la demanda, sin embargo, se logra identificar una correlación entre capacidad de máquina con cantidad de peticiones que un contenedor puede llegar a atender, de esta forma, aunque se refuta la hipótesis, si se logra el propósito del experimento y se identifica la configuración estimada de escalamiento horizontal:
+
+> métrica: 50 peticiones concurrentes
+> número mínimo de contenedores: 2
+> auto-scaling: mínimo: 2, máximo: 3
 
 ### Impacto en la arquitectura
 
-- En caso de que la hipótesis se haya confirmado, explique las decisiones de arquitectura que favorecieron el resultado
-- En caso de que los resultados del experimento no hayan sido favorables, explique por qué y cuáles cambios realizaría en el diseño
+El resultado del experimento no refleja cambios en la arquitectura por las siguientes razones:
 
-TODO: en proceso ...
+- Se reafirma que el escalamiento horizontal es una decisión de diseño que aporta a la latencia del ASR, ya que permite extender la capacidad y distribuir la carga, lo cual al final se refleja en mejores tiempos de evaluación de correctitud de respuestas
+- Se reafirma el uso del balanceador de carga como mecanismo que permite distribuir la demanda satisfactoriamente y de manera transparente al cliente, encapsulando la capacidad de administrar la elasticidad del sistema dinámicamente sin afectar a quién consume el servicio
+- Se reafirma el uso de la base de datos RDS de AWS la cual tuvo un desempeño muy bueno en los escenarios con pocos y muchos datos
 
 ### Flujo implementado
 
