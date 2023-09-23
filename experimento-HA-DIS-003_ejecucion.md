@@ -10,9 +10,17 @@
 | Elementos de arquitectura involucrados | ASR: ABC debe garantizar que pueda recuperarse de forma automática el sistema para mantener los niveles de disponibilidad.<br />ASR: ABC debe garantizar que se detectan las fallas en el sistema de forma correcta y oportuna. |
 | Esfuerzo estimado                      | 22 Horas                                                     |
 
+### Hipótesis
+
+| **Hipótesis de diseño**           |                                                              |
+| --------------------------------- | ------------------------------------------------------------ |
+| Punto de sensibilidad             | La capacidad del sistema para recuperarse de forma automática en un tiempo máximo de 5 minutos luego de que la falla ha sido detectada. |
+| Historia de arquitectura asociada | **HA-DIS-003 - Recuperación automática del sistema<br />** **Como** sistema de monitoreo **cuando** detecto indisponibilidad **dado que** el sistema se encuentra en estado de degradación **quiero que** se inicie una recuperación automática del sistema al estado normal **para** habilitar los servicios lo más pronto posible. **Esto debe suceder** en menos de 5 minutos |
+| Nivel de incertidumbre            | Media. Se debe corroborar que cuando falle el sistema y se encuentre indisponible, esta falla será detectada, inmediatamente luego de la detección de dicha falla inicia el proceso de recuperación. El proceso de recuperación no va superar un tiempo de 5 min, con el objetivo que el sistema se encuentre nuevamente en operación normal. |
+
 ## Ejecución
 
-### Video de explicación del experimento
+### [Video de explicación del experimento](https://youtu.be/n2J94-49AiM)
 
 [Video de explicación del experimento](https://youtu.be/n2J94-49AiM)
 
