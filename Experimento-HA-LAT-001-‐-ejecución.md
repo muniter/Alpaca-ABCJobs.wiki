@@ -141,6 +141,8 @@ donde se obtiene si la respuesta es correcta o incorrecta `status`, el tiempo `l
 
 #### Escenarios, ejecución y análisis de resultados
 
+##### Escenarios con 1 contenedor
+
 | Escenario           | Entradas            | Análisis               | Imagen  |
 | ------------------- | ------------------- | ---------------------- | ------- |
 | 5 iteraciones       | 1 contenedor <br> menos de 10 preguntas en bd  | Se generan hasta 15 peticiones concurrentes, sin embargo la latencia de evaluación de respuesta se mantiene por debajo de los 300 ms. Se observan picos de cpu, sin embargo son momentaneos y no afectan los promedios. La memoria se mantiene estable. Se cumple el ASR de 300 ms  |  ![1_contenedor_5_iteraciones](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/aec2ed32-a441-4dd8-8932-b345327c5b92)  |
@@ -155,5 +157,21 @@ donde se obtiene si la respuesta es correcta o incorrecta `status`, el tiempo `l
 | Load Balancer       | ![1_contenedor_lb](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/3a75f828-973c-4a3c-aed2-2e704c546acf) | no se observa saturación, sin embargo se observan errores 500 relacionados al momento donde el servicio supera los 300 ms |
 | Servicio            | ![1_contenedor_service](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/490ea351-ed93-4198-9707-e916c63fadc6) | el servicio consume hasta un 56% de cpu y un 7% de memoria, por lo cual no se observa saturación de procesamiento |
 | Tareas              | ![1_contenedor_eventos](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/62d8ac34-e32a-4ca0-842a-56d92b3457fb) | se identifica que al momento de en que se alcanzan las 65 peticiones el servicio de salud /ping empieza a fallar o tener timeout, por lo cual hay redespliegue del contenedor, por ese motivo hay un punto intermedio con altos tiempos de latencia mientras el contenedor se reestablece, y tiempos bajos nuevamente cuando el contenedor ya se encuentra funcional |
-| Database            | ![1_contenedor_database](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/ae7b34ca-1ffe-4426-a718-08fceebd9d5f) <br> ![1_contenedor_database-2](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/b1887be0-04bd-4a34-8a75-0ffedca1b2c3) <br> 
-![1_contenedor_database-3](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/973b9fd3-f528-4272-a375-0927825c9d00) | No se observa un impacto significativo en las capacidades de la base de datos, los queries más costosos están asociados al commit al insertar los 10.000 datos, más no en consulta |
+| Database            | ![1_contenedor_database](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/ae7b34ca-1ffe-4426-a718-08fceebd9d5f) <br> ![1_contenedor_database-2](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/b1887be0-04bd-4a34-8a75-0ffedca1b2c3) <br> ![1_contenedor_database-3](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/973b9fd3-f528-4272-a375-0927825c9d00) | No se observa un impacto significativo en las capacidades de la base de datos, los queries más costosos están asociados al commit al insertar los 10.000 datos, más no en consulta |
+
+##### Escenarios con 2 contenedores
+
+| Despliegue           | Servicio actualizado  | Resultado |
+| -------------------- | --------------------- | --------- |
+| ![2_contenedores_despliegue-1](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/4f1a5f06-536c-4dec-9e5b-2fb5333cac78) | ![2_contenedores_despliegue-2](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/bb41bb34-8fe4-4cdd-8a59-f172343da97c) | Despliegue del segundo contenedor satisfactorio | 
+
+| Escenario           | Entradas            | Análisis               | Imagen  |
+| ------------------- | ------------------- | ---------------------- | ------- |
+| 5 iteraciones       | 2 contenedores <br> menos de 10 preguntas en bd  |   |    |
+| 10 iteraciones      | 2 contenedores <br> menos de 10 preguntas en bd  |   |  |
+| 15 iteraciones      | 2 contenedores <br> menos de 10 preguntas en bd  |   |  |
+| 5 iteraciones       | 2 contenedores <br> 10.000 preguntas en bd  |   |  |
+| 10 iteraciones      | 2 contenedores <br> 10.000 preguntas en bd  |  |  |
+| 10 iteraciones      | 2 contenedores <br> 10.000 preguntas en bd  |   |  |
+
+Plataforma: mantiene un comportamiento similar, no se identifica afectación significativa
