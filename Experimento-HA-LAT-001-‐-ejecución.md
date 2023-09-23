@@ -167,11 +167,9 @@ donde se obtiene si la respuesta es correcta o incorrecta `status`, el tiempo `l
 
 | Escenario           | Entradas            | Análisis               | Imagen  |
 | ------------------- | ------------------- | ---------------------- | ------- |
-| 5 iteraciones       | 2 contenedores <br> menos de 10 preguntas en bd  |   |    |
-| 10 iteraciones      | 2 contenedores <br> menos de 10 preguntas en bd  |   |  |
-| 15 iteraciones      | 2 contenedores <br> menos de 10 preguntas en bd  |   |  |
-| 5 iteraciones       | 2 contenedores <br> 10.000 preguntas en bd  |   |  |
-| 10 iteraciones      | 2 contenedores <br> 10.000 preguntas en bd  |  |  |
-| 10 iteraciones      | 2 contenedores <br> 10.000 preguntas en bd  |   |  |
+| 5 iteraciones       | 2 contenedores <br> menos de 10 preguntas en bd  | Se observan latencias por debajo de los 100 ms, se observan menos picos de cpu comparado con 1 contenedor. En términos generales se observa un mejor desempeño. Se cumple el ASR de 300 ms  | ![2_contenedor_5_iteraciones](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/2bb0ad17-dead-424f-9bc2-976539dd2948) |
+| 10 iteraciones      | 2 contenedores <br> menos de 10 preguntas en bd  | Se continua observando un mejor desempeño en latencia y en reducción de picos de cpu. Se cumple el ASR de 300 ms | ![2_contenedor_10_iteraciones](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/d0f20cec-28ba-410d-a83a-19af09d6764c) |
+| 15 iteraciones      | 2 contenedores <br> menos de 10 preguntas en bd  |  En este punto se observa un desempeño mucho mejor que con un contenedor, se logran alcanzar hasta 120 peticiones concurrentes sin generar latencia mayor a 300 ms y sin lanzar un reemplazo de instancias. Se cumple el ASR de 300 ms | ![2_contenedor_15_iteraciones](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/851e6259-d352-411e-ac6e-70faab554129) |
+| 20 iteraciones      | 2 contenedores <br> menos de 10 preguntas en bd  | Se generan hasta 155 peticiones concurrentes antes de generar indisponibilidad y reemplazo de instancias. El comportamiento se mantiene, altos picos de latencia durante el reemplazo de instancias y tiempos bajos nuevamente al reestablecerse. **No se cumple el ASR de 300 ms** | ![2_contenedor_20_iteraciones](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/26e576f9-7b16-4a06-b047-cab904a62aa8) |
 
 Plataforma: mantiene un comportamiento similar, no se identifica afectación significativa
