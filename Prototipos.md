@@ -8,4 +8,4 @@
 ### Prototipo Móvil
 
 - [Diseño - móvil](https://www.figma.com/proto/3gsy1ZGGqrQH2wpN5e8iVr/Mobile?type=design&node-id=26-2679&t=wmJCiziD88fpFvnB-0&scaling=scale-down&page-id=0%3A1&starting-point-node-id=73%3A1240)
-- [Video Explicativo]()
+- [Video Explicativo](https://youtu.be/5kuCFalUa90?si=QiI-UqmAwg75dLst)
