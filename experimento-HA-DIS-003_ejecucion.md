@@ -64,28 +64,6 @@ sequenceDiagram
     lb -->> cl: Response con evidencia de reemplazo de servicio en estado healthy
 ```
 
-### Evidencias
-
-Load Balancer:  
-
-![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/41a327b2-536e-4621-aa8e-ae941d0f4db4)
-
-ECS Servicio:  
-
-![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/4e24109c-8c98-45bb-8e2e-e25c4c7e9686)
-
-Resultados del Script:
-
-![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/788d0025-0a1d-4d6c-ac0f-9f68aff357f5)
-
-Evidencias de proceso de recuperación por eventos:
-
-![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/2c1d472c-889c-4284-a6bb-4b81825aa78b)
-
-Evidencias de mediciones de tiempos:
-
-[Archivo comprimido con csv de cada medición](./evidencias_experimento.zip)
-
 ### Análisis de Resultados
 
 A través de nuestro experimento, identificamos que el tiempo de recuperación está estrechamente relacionado con la configuración del "healthcheck" en el load balancer de nuestra infraestructura. Con este entendimiento, decidimos llevar a cabo pruebas con dos configuraciones distintas.
@@ -135,3 +113,25 @@ El experimento HA-DIS-003 nos ha brindado insights valiosos respecto a cómo nue
 Antes de este experimento, había una cierta incertidumbre sobre si la arquitectura podría sostenerse adecuadamente bajo escenarios de falla. Ahora, al haber clarificado y probado cómo se comporta y recupera el sistema, nos sentimos más seguros sobre la robustez y confiabilidad del diseño arquitectónico que hemos escogido.
 
 La habilidad de configurar nuestro sistema para una rápida recuperación, y entender cuán rápido puede hacerlo, no solo nos brinda la ventaja de reducir los tiempos de inactividad, sino que también confirma que hemos tomado una decisión arquitectónica acertada. Esta certeza nos permite avanzar en el desarrollo y despliegue del sistema con más confianza, sabiendo que nuestros usuarios experimentarán mínimas interrupciones y que el sistema puede auto-recuperarse en tiempos aceptables, garantizando así una experiencia de usuario fluida y confiable.
+
+### Evidencias
+
+Load Balancer:  
+
+![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/41a327b2-536e-4621-aa8e-ae941d0f4db4)
+
+ECS Servicio:  
+
+![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/4e24109c-8c98-45bb-8e2e-e25c4c7e9686)
+
+Resultados del Script:
+
+![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/788d0025-0a1d-4d6c-ac0f-9f68aff357f5)
+
+Evidencias de proceso de recuperación por eventos:
+
+![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/2c1d472c-889c-4284-a6bb-4b81825aa78b)
+
+Evidencias de mediciones de tiempos:
+
+[Archivo comprimido con csv de cada medición](./evidencias_experimento.zip)
