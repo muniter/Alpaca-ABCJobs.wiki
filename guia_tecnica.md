@@ -192,6 +192,11 @@ Para cada versión de la aplicación se genera un APK que se deja como un artefa
 
 El APK estará disponible como [un release en el repositorio](https://github.com/muniter/Alpaca-ABCJobs/releases)
 
+
+## Conclusión
+
+Siguiendo esta guía, deberías poder trabajar eficientemente en cualquier componente de ABCJobs. Si encuentras algún problema o consideras que falta algún detalle en esta guía, no dudes en informarlo o enriquecer el documento.
+
 [Dockerfile]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/services/gestion-evaluaciones/Dockerfile
 [docker-compose]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/services/gestion-evaluaciones/docker-compose.yaml
 [infra-cdk]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/infra/cdk
