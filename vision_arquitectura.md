@@ -63,7 +63,7 @@ NOTA: DEBE AUTORIZAR ONEDRIVE E INICIAR SESIÓN CON CUENTA UNIANDES
 ---------------
 #### Diagrama de despliegue
 
-![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/31bc7bba-24ad-4561-8eb6-4963e1640a17)
+![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/7892a607-11a1-4ae3-9626-649f71dabab6)
 
 ---------------
 #### Diagrama de dominio
