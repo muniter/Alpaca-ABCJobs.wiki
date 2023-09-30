@@ -25,7 +25,7 @@
 #### [Priorización de escenarios de calidad](Priorización-de-escenarios-de-calidad)
 #### [Historias de arquitectura + priorización](Historias-de-arquitectura-y-priorización)
 ## Estrategia de pruebas
-#### [Estrategia de pruebas](https://uniandes-my.sharepoint.com/:b:/g/personal/r_lugoq_uniandes_edu_co/EWsBFyVLsvFLipc-mfPtYeQBvj9wn923YvEgOAwqPTQsTw?e=7aHFb0)
+#### [Estrategia de pruebas](https://uniandes-my.sharepoint.com/:b:/r/personal/r_lugoq_uniandes_edu_co/Documents/MISO/202314%20-%20Proyecto%20integrador%201/Proyecto%20ABC%20Jobs%20-%20grupo%20Alpaca/Estrategia%20de%20Pruebas1.pdf?csf=1&web=1&e=sX8upN)
 ## Agile
 #### [DoR, DoD y Cálculo de velocidad](DoR,-DoD-y-Cálculo-de-velocidad)
 #### [Lecciones aprendidas](Lecciones-aprendidas)
