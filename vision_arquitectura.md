@@ -58,7 +58,7 @@ NOTA: DEBE AUTORIZAR ONEDRIVE E INICIAR SESIÓN CON CUENTA UNIANDES
 ---------------
 #### Diagrama de componentes
 
-![image](https://github.com/miso-alejosaur/Alpaca-ABCJobs/assets/9699804/a5872dfc-d9bc-4665-9975-382d3b5853d6)
+![image](https://user-images.githubusercontent.com/9699804/266493757-8d504696-60f7-48ed-ba83-a032fa25755b.png)
 
 ---------------
 #### Diagrama de despliegue
