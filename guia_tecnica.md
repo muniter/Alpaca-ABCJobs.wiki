@@ -1,4 +1,46 @@
-# Guía de desarrollo y despliegue
+# Guía Técnica
+
+## Introducción
+
+El siguiente documento contiene una descripción técnica de la aplicación.
+
+### Arquitectura
+
+La aplicación ABC Jobs sigue una arquitectura basada en microservicios, orientada a optimizar atributos de calidad tales como disponibilidad, rendimiento, seguridad, modificabilidad e interoperabilidad. Se han identificado varios microservicios esenciales como GestiónUsuarios, GestiónCandidatos, GestiónEmpresas, GestiónProyectos, GestiónEvaluaciones, GestiónPagos e IntegracionExterna. Cada microservicio tiene funciones claras, como manejo de usuarios, información de candidatos o comunicación con sistemas legados, para entender más puede consultar la [vista funcional][vista-funcional]
+
+Las tácticas empleadas para abordar los atributos de calidad abarcan estrategias como detección de fallas, reducción de latencia mediante caché, y seguridad a través del uso de tokens y segregación de microservicios. El sistema utiliza protocolos estándar como HTTP y servicios AWS para garantizar la escalabilidad, la disponibilidad y la seguridad. [La vista de despliegue][vista-despliegue] muestra cómo estos componentes se despliegan y comunican, mientras que la vista de información aborda el flujo y la estructura de los datos dentro del sistema.
+
+### Tecnologías
+
+Los siguientes son los framework y el ambiente donde tenemos contemplado desarrollar el proyecto.
+
+##### Frontend
+
+- Lenguaje: Typescript
+- Framework web: Angular
+- Pruebas: Jasmine testing framework (soporta internacionalización)
+
+##### Móvil
+
+- Lenguaje: Kotlin
+- Framework: Android Studio
+- Pruebas: JUnit (soporta internacionalización)
+
+##### Backend
+
+- Lenguaje: Python
+- Framework web: FastAPI
+- Pruebas: Pytest (no se necesita internacionalización)
+
+##### Datos
+
+- Base de datos: PostgreSQL
+
+##### Cloud
+
+- AWS: Múltiples servicios, se pueden ver en el [diagrama de despliegue ](./vision_arquitectura#diagrama-de-despliegue)
+
+## Guía de desarrollo y despliegue
 
 
 ### Introducción
@@ -203,3 +245,6 @@ Siguiendo esta guía, deberías poder trabajar eficientemente en cualquier compo
 [infra-cdk]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/infra/cdk
 [workflow-gestion]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/.github/workflows/gestion-evaluaciones.yaml
 [workflow-web]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/.github/workflows/web.yaml
+[vista-despliegue]: https://github.com/muniter/Alpaca-ABCJobs/wiki/arquitectura_detallada#vista-de-despliegue
+[vista-funcional]: https://github.com/muniter/Alpaca-ABCJobs/wiki/arquitectura_detallada#vista-funcional
+[arquitectura-detallada]: https://github.com/muniter/Alpaca-ABCJobs/wiki/arquitectura_detallada
