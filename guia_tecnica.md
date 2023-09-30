@@ -34,11 +34,18 @@ Los siguientes son los framework y el ambiente donde tenemos contemplado desarro
 
 ##### Datos
 
-- Base de datos: PostgreSQL
+- Base de datos: PostgreSQL en RDS
 
 ##### Cloud
 
 - AWS: Múltiples servicios, se pueden ver en el [diagrama de despliegue ](./vision_arquitectura#diagrama-de-despliegue)
+    - ECS: Contenedores
+    - ALB: Balanceador de carga
+    - RDS: Base de datos
+    - S3: Almacenamiento de archivos
+    - SQS: Colas de mensajes
+    - SES: Servicio de correo electrónico
+    - ECR: Registro de contenedores
 
 ## Guía de desarrollo y despliegue
 
