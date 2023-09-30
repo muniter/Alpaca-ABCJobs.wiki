@@ -23,11 +23,10 @@ El entorno de trabajo local está basado en Docker para facilitar el proceso. Ca
 
 ### Requisitos
 
-Las siguientes son las dependencias necesarias para poder trabajar localmente:
+Las siguientes son las dependencias necesarias para poder trabajar localmente (con links a las instrucciones de instalación):
 
-- Docker
-- Docker Compose
-- Python 3.10
+- [Docker](https://docs.docker.com/get-docker/)
+- [Python 3.10](https://www.python.org/downloads/)
 
 ### Ejemplo de uso
 
@@ -78,9 +77,12 @@ El despliegue en producción se realiza usando el CDK de AWS. Para esto, se debe
 
 ### Requisitos
 
-- AWS CLI
-- AWS CDK
-- Python 3.10
+Las siguientes son las dependencias necesarias (con links a las instrucciones de instalación):
+
+- [Node.js](https://nodejs.org/en/download/)
+- [npm](https://www.npmjs.com/get-npm)
+- [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html)
+- [AWS CDK](https://docs.aws.amazon.com/cdk/latest/guide/getting_started.html)
 
 #### Instrucciones de instalación
 
@@ -125,7 +127,7 @@ cdk deploy --all
 
 #### Usuarios de acceso
 
-Todos los usuarios serán generados una vez en la consola de AWS y compartido a cada uno de los integrantes.
+Todos los usuarios serán generados una vez en la consola de AWS y compartido a cada uno de los integrantes. La mayoría de procesos deben realizarse completamente con integración continua.
 
 ### Despliegues continuos
 
@@ -139,7 +141,7 @@ El desarrolla se realiza utilizando angular.
 
 ### Requisitos
 
-- Node.js
+- [Node.js](https://nodejs.org/en/download/)
 
 #### Ejemplos de uso
 
@@ -174,8 +176,9 @@ El desarrollo de la aplicación móvil se realiza utilizando Android Studio.
 
 ### Requisitos
 
-- Android Studio
-- Kotlin
+- [Android Studio](https://developer.android.com/studio)
+- [Android SDK](https://developer.android.com/studio#downloads)
+- [Kotlin](https://developer.android.com/kotlin/get-started)
 
 #### Ejemplos de uso
 
