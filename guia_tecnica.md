@@ -1,10 +1,11 @@
-# Guía Técnica
+# Guía de desarrollo y despliegue
 
-## Introducción
+
+### Introducción
 
 Esta guía proporciona un conjunto de instrucciones para desarrollar, probar y desplegar la aplicación ABCJobs. Cada módulo (backend, frontend y aplicación móvil) tiene un proceso distinto, así que sigue las secciones relevantes según el componente con el que estés trabajando.
 
-### Configuración General
+#### Configuración General
 
 Lo primero es tener el repositorio clonado en tu máquina local. Para esto, necesitarás:
 
@@ -17,25 +18,25 @@ git clone https://github.com/muniter/Alpaca-ABCJobs.git
 cd Alpaca-ABCJobs
 ```
 
-## Desarrollo backend
+### Desarrollo backend
 
 El entorno de trabajo local está basado en Docker para facilitar el proceso. Cada microservicio tiene su propio [Dockerfile][Dockerfile] y [docker-compose.yaml][docker-compose] para poder ser levantado localmente.
 
-### Requisitos
+#### Requisitos
 
 Las siguientes son las dependencias necesarias para poder trabajar localmente (con links a las instrucciones de instalación):
 
 - [Docker](https://docs.docker.com/get-docker/)
 - [Python 3.10](https://www.python.org/downloads/)
 
-### Ejemplo de uso
+#### Ejemplo de uso
 
 Cada uno de los servicios tiene su proprio archivo [docker-compose.yaml][docker-compose] para ser levantado localmente.
 
 ```bash
 cd services/gestion-evaluaciones
 docker-compose up -d
-# Probar que el servicio esté corriendo
+## Probar que el servicio esté corriendo
 curl http://localhost:3000/health
 ```
 
@@ -71,11 +72,11 @@ docker-compose exec gestion-evaluaciones bash
 docker-compose exec gestion-evaluaciones pytest
 ```
 
-## Despliegue en producción backend
+### Despliegue en producción backend
 
 El despliegue en producción se realiza usando el CDK de AWS. Para esto, se debe tener instalado el CDK de AWS y el AWS CLI.
 
-### Requisitos
+#### Requisitos
 
 Las siguientes son las dependencias necesarias (con links a las instrucciones de instalación):
 
@@ -84,7 +85,7 @@ Las siguientes son las dependencias necesarias (con links a las instrucciones de
 - [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html)
 - [AWS CDK](https://docs.aws.amazon.com/cdk/latest/guide/getting_started.html)
 
-#### Instrucciones de instalación
+##### Instrucciones de instalación
 
 1. Instalar el AWS CLI
 
@@ -104,7 +105,7 @@ npm install -g aws-cdk
 aws configure
 ```
 
-### Ejemplo de despliegue de toda la Infraestructura como Código
+#### Ejemplo de despliegue de toda la Infraestructura como Código
 
 La fuente se puede ver en [./infra/cdk][infra-cdk]
 
@@ -125,25 +126,25 @@ cdk deploy --all
 
 4. Una vez desplegado el API será accesible en la URL: [https://api.abc.muniter.link](https://api.abc.muniter.link)
 
-#### Usuarios de acceso
+##### Usuarios de acceso
 
 Todos los usuarios serán generados una vez en la consola de AWS y compartido a cada uno de los integrantes. La mayoría de procesos deben realizarse completamente con integración continua.
 
-### Despliegues continuos
+#### Despliegues continuos
 
 Cada servicio tiene su pipeline de despliegue continuo donde se construye el contenedor, se sube a ECR, se corren pruebas unitarias y se despliega en ECS.
 
 Un ejemplo del pipeline [se puede ver en el repositorio][workflow-gestion].
 
-## Desarrollo frontend
+### Desarrollo frontend
 
 El desarrolla se realiza utilizando angular.
 
-### Requisitos
+#### Requisitos
 
 - [Node.js](https://nodejs.org/en/download/)
 
-#### Ejemplos de uso
+##### Ejemplos de uso
 
 1. Instalar las dependencias
 
@@ -164,36 +165,36 @@ ng serve
 ng test
 ```
 
-## Despliegue en producción frontend
+### Despliegue en producción frontend
 
 Se despliega a un bucket de S3 y se sirve con CloudFront. El proceso está automatizado con el siguiente [pipeline][workflow-web]. Estos recursos se crearon con el proceso de [IAC][infra-cdk].
 
 Una vez desplegado puede ver el sitio web en [https://jobs.abc.muniter.link](https://jobs.abc.muniter.link).
 
-## Desarrollo de la aplicación móvil
+### Desarrollo de la aplicación móvil
 
 El desarrollo de la aplicación móvil se realiza utilizando Android Studio.
 
-### Requisitos
+#### Requisitos
 
 - [Android Studio](https://developer.android.com/studio)
-- [Android SDK](https://developer.android.com/studio#downloads)
+- [Android SDK](https://developer.android.com/studio##downloads)
 - [Kotlin](https://developer.android.com/kotlin/get-started)
 
-#### Ejemplos de uso
+##### Ejemplos de uso
 
 1. Abrir el proyecto en Android Studio
 2. Instalar las dependencias
 3. Correr la aplicación (se puede hacer en un emulador o en un dispositivo físico)
 
-## Despliegue en producción de la aplicación móvil
+### Despliegue en producción de la aplicación móvil
 
 Para cada versión de la aplicación se genera un APK que se deja como un artefacto en el pipeline de GitHub Actions (por construir). Este APK se puede descargar y se puede instalar en cualquier dispositivo Android.
 
 El APK estará disponible como [un release en el repositorio](https://github.com/muniter/Alpaca-ABCJobs/releases)
 
 
-## Conclusión
+### Conclusión
 
 Siguiendo esta guía, deberías poder trabajar eficientemente en cualquier componente de ABCJobs. Si encuentras algún problema o consideras que falta algún detalle en esta guía, no dudes en informarlo o enriquecer el documento.
 
