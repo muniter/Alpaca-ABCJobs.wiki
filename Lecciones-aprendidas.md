@@ -14,8 +14,9 @@
 
 ## Retrospectiva de lecciones aprendidas
 
-TODO: subir imagen
+![Retrospectiva-1](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/b61132ba-2bd0-433a-8c28-79a14302040a)
 
 ## Decisiones
 
-TODO: subir imagen
+![Retrospectiva-2](https://github.com/muniter/Alpaca-ABCJobs/assets/98927955/6827a01d-e01c-4822-9d33-11f84cc0a83f)
+
