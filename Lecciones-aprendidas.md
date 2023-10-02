@@ -1,6 +1,6 @@
 # Lecciones aprendidas
 
-[Link en Miro](https://miro.com/app/board/uXjVNftQ1mw=/?share_link_id=684978118777)
+[Link en Miro](https://miro.com/app/board/uXjVNftQ1mw=/?share_link_id=721619520369)
 
 ## Información inicial
 
