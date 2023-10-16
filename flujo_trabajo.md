@@ -8,3 +8,8 @@ Como equipo, hemos adoptado el enfoque de [Github Flow](https://docs.github.com/
 - Fusión Rápida: Una vez que un PR ha pasado la integración continua y ha recibido las aprobaciones necesarias (si se requiere revisión de pares), buscaremos integrarlo rápidamente en la rama master. Esto nos permitirá tener un ciclo de desarrollo más ágil y garantizar que las características y correcciones se implementen en nuestra base de código principal sin demoras innecesarias.
 
 Al seguir este flujo, esperamos mantener un equilibrio entre la rapidez y la calidad del desarrollo, garantizando que nuestro código sea robusto y esté listo para el despliegue en cualquier momento.
+
+
+Visualización de Github Flow:
+
+![image](https://github.com/muniter/Alpaca-ABCJobs/assets/9699804/92a880b2-9c6a-4454-9a50-9e4de9dbb3a9)
