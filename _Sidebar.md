@@ -32,5 +32,6 @@
 #### [Lecciones aprendidas](Lecciones-aprendidas)
 ## Herramientas
 #### [Tablero de tareas - GitHub](https://github.com/users/miso-alejosaur/projects/1/views/1)
+#### [Flujo de Trabajo](flujo_trabajo)
 ## Entregas
 #### [Entrega 1](entrega_1)
