@@ -31,7 +31,8 @@
 #### [DoR, DoD y Cálculo de velocidad](dor)
 #### [Lecciones aprendidas](Lecciones-aprendidas)
 ## Herramientas
-#### [Tablero de tareas - GitHub](https://github.com/users/miso-alejosaur/projects/1/views/1)
+#### [Tablero de tareas - Proyecto 1 - GitHub](https://github.com/users/miso-alejosaur/projects/1/views/1)
+#### [Tablero de tareas - Proyecto 2 - Jira](https://alpacateam.atlassian.net/jira/software/projects/ABCJOBS/boards/1)
 #### [Flujo de Trabajo](flujo_trabajo)
 ## Entregas
 #### [Entrega 1](entrega_1)
