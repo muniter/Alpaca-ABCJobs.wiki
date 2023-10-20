@@ -35,4 +35,4 @@
 #### [Tablero de tareas - Proyecto 2 - Jira](https://alpacateam.atlassian.net/jira/software/projects/ABCJOBS/boards/1)
 #### [Flujo de Trabajo](flujo_trabajo)
 ## Entregas
-#### [Entrega 1](entrega_1)
+#### [Sprint 1 - Entrega 1](https://uniandes-my.sharepoint.com/:b:/g/personal/r_lugoq_uniandes_edu_co/ERjEjCbWrCxCgWRaHREvD4EBuF0H5E7tWqKD6kyAv7Vo8A?e=ABwgQV)
