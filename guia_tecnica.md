@@ -18,7 +18,7 @@ Los siguientes son los framework y el ambiente donde tenemos contemplado desarro
 
 - Lenguaje: Typescript
 - Framework web: Angular
-- Pruebas: Jasmine testing framework (soporta internacionalización)
+- Pruebas: Jasmine testing framework (soporta internacionalización), Playwright (Pruebas de integración e2e)
 
 ##### Móvil
 
@@ -31,6 +31,14 @@ Los siguientes son los framework y el ambiente donde tenemos contemplado desarro
 - Lenguaje: Python
 - Framework web: FastAPI
 - Pruebas: Pytest (no se necesita internacionalización)
+
+Documentación API:
+
+- [Gestión de usuarios](https://api.abc.muniter.link/usuarios/docs)
+- [Gestión de candidatos](https://api.abc.muniter.link/candidatos/docs)
+- [Gestión de empresas](https://api.abc.muniter.link/empresas/docs)
+- [Gestión de proyectos](https://api.abc.muniter.link/proyectos/docs)
+- [Gestión de evaluaciones](https://api.abc.muniter.link/evaluaciones/docs)
 
 ##### Datos
 
@@ -80,12 +88,12 @@ Las siguientes son las dependencias necesarias para poder trabajar localmente (c
 
 #### Ejemplo de uso
 
-Cada uno de los servicios tiene su proprio archivo [docker-compose.yaml][docker-compose] para ser levantado localmente.
+Eciste un archivo [docker-compose.yaml][docker-compose] general que levanta todos los servicios.
 
 ```bash
-cd services/gestion-evaluaciones
+cd services/
 docker-compose up -d
-## Probar que el servicio esté corriendo
+## Probar que el servicio gestión de evaluaciones esté corriendo
 curl http://localhost:3000/health
 ```
 
@@ -183,7 +191,15 @@ Todos los usuarios serán generados una vez en la consola de AWS y compartido a 
 
 Cada servicio tiene su pipeline de despliegue continuo donde se construye el contenedor, se sube a ECR, se corren pruebas unitarias y se despliega en ECS.
 
-Un ejemplo del pipeline [se puede ver en el repositorio][workflow-gestion].
+Workflows:
+
+- [Gestión de candidatos][workflow-candidatos]
+- [Gestión de empresas][workflow-empresas]
+- [Gestión de proyectos][workflow-proyectos]
+- [Gestión de evaluaciones][workflow-evaluaciones]
+- [Gestión de usuarios][workflow-usuarios]
+
+Los resultados del coverage de las pruebas unitarias se pueden ver en [la siguiente página][artifacts]
 
 ### Desarrollo frontend
 
@@ -205,7 +221,10 @@ npm install
 2. Levantar la app
 
 ```bash
-ng serve
+# Inglés
+npm run start --configuration en
+# Español
+npm run start --configuration es
 ```
 
 3. Correr las pruebas
@@ -219,6 +238,11 @@ ng test
 Se despliega a un bucket de S3 y se sirve con CloudFront. El proceso está automatizado con el siguiente [pipeline][workflow-web]. Estos recursos se crearon con el proceso de [IAC][infra-cdk].
 
 Una vez desplegado puede ver el sitio web en [https://jobs.abc.muniter.link](https://jobs.abc.muniter.link).
+
+Los resultados del coverage de las pruebas unitarias se pueden ver en [la siguiente página][artifacts], específicamente los siguientes:
+
+- [Frontend](https://abc-jobs-artifacts.s3.amazonaws.com/test_reports/web/index.html)
+- [E2E Web](https://abc-jobs-artifacts.s3.amazonaws.com/test_reports/functional_web/index.html), pipeline que ejecuta estas pruebas [aquí](https://github.com/muniter/Alpaca-ABCJobs/blob/master/.github/workflows/functional_web.yaml)
 
 ### Desarrollo de la aplicación móvil
 
@@ -238,20 +262,38 @@ El desarrollo de la aplicación móvil se realiza utilizando Android Studio.
 
 ### Despliegue en producción de la aplicación móvil
 
-Para cada versión de la aplicación se genera un APK que se deja como un artefacto en el pipeline de GitHub Actions (por construir). Este APK se puede descargar y se puede instalar en cualquier dispositivo Android.
+Para cada versión de la aplicación se genera un APK que se deja como un artefacto en el [pipeline de GitHub Actions][workflow-mobile]. Este APK se puede descargar y se puede instalar en cualquier dispositivo Android.
 
-El APK estará disponible como [un release en el repositorio](https://github.com/muniter/Alpaca-ABCJobs/releases)
+El APK se puede descargar en [la siguiente página][artifacts], específicamente en [este enlace](https://abc-jobs-artifacts.s3.amazonaws.com/mobile/apk/debug/app-debug.apk).
 
+También el pipeline se corren las pruebas de unidad y se pueden ver el resultado en [la siguiente página][artifacts], específicamente en [este enlace](https://abc-jobs-artifacts.s3.amazonaws.com/test_reports/mobile/index.html). **En estas pruebas solo se revisa el viewmodel y utils.**.
+
+
+### Otros enlaces
+
+La infraestructura está desplegada en AWS, algunos links de interés:
+
+- [Cluster](https://us-east-1.console.aws.amazon.com/ecs/v2/clusters/abc-cluster/services?region=us-east-1)
+- [Load Balancer](https://us-east-1.console.aws.amazon.com/ec2/home?region=us-east-1#LoadBalancer:loadBalancerArn=arn:aws:elasticloadbalancing:us-east-1:428011609647:loadbalancer/app/abc-alb/bbf99062c6cf503f;tab=listeners)
+- [Bucket S3 (Build Web)](https://s3.console.aws.amazon.com/s3/buckets/abc-jobs-web?region=us-east-1&tab=objects)
+- [CloudFront](https://us-east-1.console.aws.amazon.com/cloudfront/v4/home?region=us-east-1#/distributions/E3TQ75W44SV303)
+- [Bucket S3 (Artifacts)](https://s3.console.aws.amazon.com/s3/buckets/abc-jobs-artifacts?region=us-east-1&tab=objects)
 
 ### Conclusión
 
 Siguiendo esta guía, deberías poder trabajar eficientemente en cualquier componente de ABCJobs. Si encuentras algún problema o consideras que falta algún detalle en esta guía, no dudes en informarlo o enriquecer el documento.
 
 [Dockerfile]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/services/gestion-evaluaciones/Dockerfile
-[docker-compose]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/services/gestion-evaluaciones/docker-compose.yaml
+[docker-compose]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/services/docker-compose.yaml
 [infra-cdk]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/infra/cdk
-[workflow-gestion]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/.github/workflows/gestion-evaluaciones.yaml
+[workflow-candidatos]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/.github/workflows/gestion_candidatos.yaml
+[workflow-empresas]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/.github/workflows/gestion_empresas.yaml
+[workflow-proyectos]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/.github/workflows/gestion_proyectos.yaml
+[workflow-evaluaciones]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/.github/workflows/gestion_evaluaciones.yaml
+[workflow-usuarios]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/.github/workflows/gestion_usuarios.yaml
 [workflow-web]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/.github/workflows/web.yaml
+[workflow-mobile]: https://github.com/muniter/Alpaca-ABCJobs/tree/master/.github/workflows/mobile.yaml
+[artifacts]: https://abc-jobs-artifacts.s3.amazonaws.com/index.html
 [vista-despliegue]: https://github.com/muniter/Alpaca-ABCJobs/wiki/arquitectura_detallada#vista-de-despliegue
 [vista-funcional]: https://github.com/muniter/Alpaca-ABCJobs/wiki/arquitectura_detallada#vista-funcional
 [arquitectura-detallada]: https://github.com/muniter/Alpaca-ABCJobs/wiki/arquitectura_detallada
