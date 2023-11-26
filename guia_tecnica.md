@@ -57,10 +57,10 @@ Documentación API:
 
 ##### Tests manuales [resumen aquí](https://github.com/muniter/Alpaca-ABCJobs/wiki/Pruebas-implementadas)
 - Web: pruebas realizadas desde navegador Chrome - evidencia en video
-- Mobile: pruebas realizadas desde emulador de Android Studio y dispositivos físicos
-- Internacionalización: a través de las funcionalidades implementadas en web y móvil
-- Accesibilidad: extensión Chrome 'DevTools AXE Core' para Web y firebase para Móvil
-- Pruebas de carga: JMeter
+- Mobile: pruebas realizadas desde emulador de Android Studio y dispositivos físicos - evidencia en video
+- Internacionalización: a través de las funcionalidades implementadas en web y móvil - evidencia en video
+- Accesibilidad: extensión Chrome 'DevTools AXE Core' para Web y firebase para Móvil - evidencia en video
+- Pruebas de carga: JMeter - evidencia en reporte html
 
 ## Guía de desarrollo y despliegue
 
