@@ -22,3 +22,6 @@
   - Firebase Mobile: flujos mobile validados con Firebase
 - Pruebas de carga
   - Load test: flujo de login y examen teórico a través de APIs
+
+## Resultado de pruebas actualizadas por el proceso de CI/CD
+- [Tests + coverage](https://abc-jobs-artifacts.s3.amazonaws.com/index.html)
