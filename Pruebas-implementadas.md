@@ -7,7 +7,7 @@
 - [Backend, Gestion de Evaluaciones](https://github.com/muniter/alpaca-abcjobs/tree/master/services/gestion_evaluaciones/tests)
 - [Backend, Gestion de Usuarios](https://github.com/muniter/alpaca-abcjobs/tree/master/services/gestion_usuarios/tests)
 - [Web](https://github.com/search?q=repo%3Amuniter%2FAlpaca-ABCJobs+language%3ATypeScript++spec.ts&type=code)
-- [Mobile](https://github.com/muniter/Alpaca-ABCJobs/tree/master/mobile/app/src/androidTest/java/com/example/abc_jobs_alpaca)
+- [Mobile unittests](https://github.com/search?q=repo%3Amuniter%2FAlpaca-ABCJobs+path%3Amobile%2Fapp%2Fsrc%2Ftest&type=code)
 ## Funcionales automatizadas
 - [Funcionales Web](https://github.com/muniter/Alpaca-ABCJobs/tree/master/test/tests)
 ## Manuales - [Click aquí - documento](https://uniandes-my.sharepoint.com/:x:/g/personal/r_lugoq_uniandes_edu_co/EZfoXDFdGCxHnbfYlkNc_ksBFM0BrySSpWz1hjGevNkiDA?e=iQncVT)
