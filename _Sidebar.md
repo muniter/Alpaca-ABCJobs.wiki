@@ -27,6 +27,7 @@
 #### [Historias de arquitectura + priorización](Historias-de-arquitectura-y-priorización)
 ## Estrategia de pruebas
 #### [Estrategia de pruebas](https://uniandes-my.sharepoint.com/:b:/g/personal/r_lugoq_uniandes_edu_co/Ed9BnUOaC0ZFqzmCkdZge6kBuVC2sX2T6NkKgP-iA5Nnvg?e=KHa6dB)
+#### [Pruebas implementadas](Pruebas-implementadas)
 ## Agile
 #### [DoR, DoD y Cálculo de velocidad](dor)
 #### [Lecciones aprendidas](Lecciones-aprendidas)
