@@ -12,7 +12,7 @@ Las tácticas empleadas para abordar los atributos de calidad abarcan estrategia
 
 ### Tecnologías
 
-Los siguientes son los framework y el ambiente donde tenemos contemplado desarrollar el proyecto.
+Los siguientes son los framework y el ambiente de desarrollo del proyecto.
 
 ##### Frontend
 
@@ -54,6 +54,13 @@ Documentación API:
     - SQS: Colas de mensajes
     - SES: Servicio de correo electrónico
     - ECR: Registro de contenedores
+
+##### Tests manuales [resumen aquí](https://github.com/muniter/Alpaca-ABCJobs/wiki/Pruebas-implementadas)
+- Web: pruebas realizadas desde navegador Chrome - evidencia en video
+- Mobile: pruebas realizadas desde emulador de Android Studio y dispositivos físicos
+- Internacionalización: a través de las funcionalidades implementadas en web y móvil
+- Accesibilidad: extensión Chrome 'DevTools AXE Core' para Web y firebase para Móvil
+- Pruebas de carga: JMeter
 
 ## Guía de desarrollo y despliegue
 
@@ -185,7 +192,7 @@ cdk deploy --all
 
 ##### Usuarios de acceso
 
-Todos los usuarios serán generados una vez en la consola de AWS y compartido a cada uno de los integrantes. La mayoría de procesos deben realizarse completamente con integración continua.
+Todos los usuarios fueron generados una vez en la consola de AWS y compartidos a cada uno de los integrantes. La mayoría de procesos deben realizarse completamente con integración continua.
 
 #### Despliegues continuos
 
@@ -203,7 +210,7 @@ Los resultados del coverage de las pruebas unitarias se pueden ver en [la siguie
 
 ### Desarrollo frontend
 
-El desarrolla se realiza utilizando angular.
+El desarrollo se realiza utilizando angular.
 
 #### Requisitos
 
